@@ -23,7 +23,7 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
 .bigbtn small{display:block;font-size:14px;font-weight:500;opacity:.92;margin-top:3px}
 .b-orc{background:var(--laranja)}.b-est{background:#2563eb}.b-cli{background:var(--verde)}
 button{font:inherit;cursor:pointer}.btn{background:var(--azul);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-weight:700;width:100%;margin:8px 0}
-.btn.sec{background:#e8eef9;color:var(--azul)}.btn.perigo{background:#dc2626}.btn:disabled{opacity:.55}
+.btn.sec{background:#e8eef9;color:var(--azul)}.btn.perigo{background:#dc2626;color:#fff}.btn.excluir{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}.statusSel{width:auto;padding:8px;border-radius:999px;font-weight:700;background:#e8eef9;color:var(--azul)}.btn:disabled{opacity:.55}
 label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;padding:13px;border:1px solid var(--borda);border-radius:12px;font:inherit;background:#fff}
 .row{display:flex;gap:10px}.row>*{flex:1}.muted{color:var(--muted);font-size:14px}.total{font-size:30px;font-weight:900;color:var(--azul)}
 .item{border:1px solid var(--borda);border-radius:14px;padding:12px;margin:10px 0;background:#fbfcff}
@@ -207,14 +207,39 @@ function renderHome(){
     '<button class="btn sec" onclick="marcarLancado(\''+esc(q.id)+'\')">✅ Já lancei na Pedidos</button></div>'}).join('')
     :'<p class="muted">Nada pendente. 🎉</p>';
   var rec=state.quotes.slice(-8).reverse();
-  $('recentes').innerHTML=rec.length?rec.map(function(q){
-    return '<div class="linha"><span><b>'+esc(q.code||'')+'</b> '+esc(q.client)+'<br><span class="tag">'+esc(q.status)+'</span></span><b>'+brl(q.total)+'</b></div>'}).join('')
+  $('recentes').innerHTML=rec.length?rec.map(function(q){return quoteLinha(q,false)}).join('')
     :'<p class="muted">Nenhum orçamento ainda.</p>';
 }
 function marcarLancado(id){
   var q=state.quotes.find(function(x){return x.id===id});
   if(q)q.pedidosRef=(q.pedidosRef||'').replace('lançar CEM na Pedidos','CEM lançado na Pedidos');
   cacheState();renderHome();operar('markCemLaunched',{id:id});
+}
+var STATUS_ORC=['Orçamento','Aprovado','Agendado','Executado','Recebido','Cancelado'];
+function statusSelect(q){
+  return '<select class="statusSel" aria-label="Status do orçamento" onchange="mudarStatus(\''+esc(q.id)+'\',this.value)">'+
+    STATUS_ORC.map(function(st){return '<option'+(st===q.status?' selected':'')+'>'+st+'</option>'}).join('')+'</select>';
+}
+function mudarStatus(id,novo){
+  var q=state.quotes.find(function(x){return String(x.id)===String(id)}); if(!q)return;
+  if(novo==='Cancelado'&&!confirm('Cancelar o orçamento '+(q.code||'')+' de '+q.client+'?')){renderTudo();return}
+  q.status=novo; cacheState(); renderTudo(); operar('setQuoteStatus',{id:id,status:novo});
+}
+function excluirItem(tipo,id,nome){
+  if(!id){alert('Este item não tem ID App, então não dá pra excluir com segurança.');return}
+  var rotulo={cliente:'o cliente',material:'o material',orcamento:'o orçamento'}[tipo];
+  if(!confirm('Excluir '+rotulo+' "'+nome+'" de vez? Isso apaga também da planilha.'))return;
+  if(tipo==='cliente'){state.clients=state.clients.filter(function(x){return String(x.id)!==String(id)});$('fichaCli').classList.add('hidden')}
+  if(tipo==='material')state.materials=state.materials.filter(function(x){return String(x.id)!==String(id)});
+  if(tipo==='orcamento')state.quotes=state.quotes.filter(function(x){return String(x.id)!==String(id)});
+  cacheState(); renderTudo();
+  operar({cliente:'deleteClient',material:'deleteMaterial',orcamento:'deleteQuote'}[tipo],{id:id});
+}
+function quoteLinha(q,detalhe){
+  return '<div class="item"><b>'+esc(q.code||'')+'</b> '+esc(detalhe?q.service:q.client)+
+    (detalhe?'':'<br><span class="muted">'+esc(q.service||'')+'</span>')+
+    '<div class="linha"><span>'+statusSelect(q)+'</span><b>'+brl(q.total)+'</b></div>'+
+    '<button class="btn excluir" onclick="excluirItem(\'orcamento\',\''+esc(q.id)+'\',\''+esc((q.code?q.code+' — ':'')+q.client).replace(/'/g,"\\'")+'\')">🗑️ Excluir orçamento</button></div>';
 }
 function renderSelects(){
   var atual=$('orcCliente').value;
@@ -344,7 +369,8 @@ function renderEstoque(){
     'Qtd: <b>'+m.qty+'</b> • Custo '+brl(m.cost)+' • Venda '+brl(m.sale)+
     (m.sale<m.cost?' <span class="alerta">⚠️ prejuízo</span>':'')+
     '<div class="row"><button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',1)">➕ Entrada</button>'+
-    '<button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',-1)">➖ Saída</button></div></div>'}).join('')
+    '<button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',-1)">➖ Saída</button></div>'+
+    '<button class="btn excluir" onclick="excluirItem(\'material\',\''+esc(m.id)+'\',\''+esc(m.name).replace(/'/g,"\\'")+'\')">🗑️ Excluir material</button></div>'}).join('')
    :'<p class="muted">Nenhum material ainda.</p>');
 }
 function ajustarEstoque(id,delta){
@@ -369,14 +395,15 @@ function renderClientes(){
   $('listaCli').innerHTML='<p class="muted">'+state.clients.length+' clientes cadastrados</p>'+list.slice(0,100).map(function(c){
     return '<div class="item"><b>'+esc(c.name)+'</b>'+(c.phone?'<br><span class="muted">'+esc(c.phone)+'</span>':'')+
     '<div class="row"><button class="btn sec" onclick="verCliente(\''+esc(c.id)+'\')">Ver ficha</button>'+
-    '<button class="btn sec" onclick="editarCliente(\''+esc(c.id)+'\')">Editar</button></div></div>'}).join('');
+    '<button class="btn sec" onclick="editarCliente(\''+esc(c.id)+'\')">Editar</button></div>'+
+    '<button class="btn excluir" onclick="excluirItem(\'cliente\',\''+esc(c.id)+'\',\''+esc(c.name).replace(/'/g,"\\'")+'\')">🗑️ Excluir cliente</button></div>'}).join('');
 }
 function verCliente(id){
   var c=state.clients.find(function(x){return String(x.id)===String(id)}); if(!c)return;
   var qs=state.quotes.filter(function(q){return q.client===c.name});
   $('fichaCli').classList.remove('hidden');
   $('fichaCli').innerHTML='<h3>'+esc(c.name)+'</h3><p class="muted">'+esc(c.phone||'sem telefone')+'<br>'+esc(c.address||'')+'<br>Origem: '+esc(c.origin||'')+'</p>'+
-    '<h4>Orçamentos</h4>'+(qs.length?qs.map(function(q){return '<div class="linha"><span><b>'+esc(q.code||'')+'</b> '+esc(q.service)+'<br><span class="tag">'+esc(q.status)+'</span></span><b>'+brl(q.total)+'</b></div>'}).join(''):'<p class="muted">Nenhum orçamento.</p>')+
+    '<h4>Orçamentos</h4>'+(qs.length?qs.map(function(q){return quoteLinha(q,true)}).join(''):'<p class="muted">Nenhum orçamento.</p>')+
     '<button class="btn" onclick="orcParaCliente(\''+esc(c.id)+'\')">🧮 Novo orçamento pra ele</button>';
   $('fichaCli').scrollIntoView({behavior:'smooth'});
 }

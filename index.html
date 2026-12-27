@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a5b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nexus">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>App da Nexus</title>
+<style>
+:root{--azul:#0b2a5b;--laranja:#f97316;--verde:#16a34a;--fundo:#f4f6fb;--cartao:#fff;--texto:#17233b;--muted:#667085;--borda:#d9e0ee}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
+header{background:var(--azul);color:#fff;padding:16px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+.card{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(11,42,91,.06)}
+.bigbtn{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;padding:22px 18px;margin:12px 0;color:#fff;font-size:22px;font-weight:800;text-align:left;cursor:pointer}
+.bigbtn small{display:block;font-size:14px;font-weight:500;opacity:.92;margin-top:3px}
+.b-orc{background:var(--laranja)}.b-est{background:#2563eb}.b-cli{background:var(--verde)}
+button{font:inherit;cursor:pointer}.btn{background:var(--azul);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-weight:700;width:100%;margin:8px 0}
+.btn.sec{background:#e8eef9;color:var(--azul)}.btn.perigo{background:#dc2626}.btn:disabled{opacity:.55}
+label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;padding:13px;border:1px solid var(--borda);border-radius:12px;font:inherit;background:#fff}
+.row{display:flex;gap:10px}.row>*{flex:1}.muted{color:var(--muted);font-size:14px}.total{font-size:30px;font-weight:900;color:var(--azul)}
+.item{border:1px solid var(--borda);border-radius:14px;padding:12px;margin:10px 0;background:#fbfcff}
+.tag{display:inline-block;background:#e8eef9;color:var(--azul);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px}
+.alerta{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:12px;font-weight:700}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:12px;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--borda);display:flex;z-index:5}
+nav button{flex:1;border:0;background:#fff;padding:12px 4px;font-weight:800;color:var(--muted)}nav button.ativo{color:var(--azul)}
+.hidden{display:none!important}.linha{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--borda)}
+</style>
+</head>
+<body>
+<header><h1>⚡ App da Nexus</h1><p id="syncInfo">Carregando…</p></header>
+<main>
+  <section id="login" class="card hidden">
+    <h2>Código de acesso</h2>
+    <p class="muted">Digite o código da Nexus. Ele fica salvo neste celular.</p>
+    <label>Código</label><input id="codeInput" autocomplete="off" placeholder="NEXUS-XXXXXX">
+    <button class="btn" onclick="entrar()">Entrar</button>
+    <p id="loginErro" class="alerta hidden"></p>
+  </section>
+
+  <section id="home" class="hidden">
+    <button class="bigbtn b-orc" onclick="ir('orcamento')">🧮<span>Orçamento<small>Montar na obra e mandar pro cliente</small></span></button>
+    <button class="bigbtn b-est" onclick="ir('estoque')">📦<span>Almoxarifado<small>Material, quantidade e preço de venda</small></span></button>
+    <button class="bigbtn b-cli" onclick="ir('clientes')">👥<span>Clientes<small>Buscar, cadastrar e ver orçamentos</small></span></button>
+    <div class="card"><h3>Fila da Pedidos</h3><div id="filaPedidos"></div></div>
+    <div class="card"><h3>Orçamentos recentes</h3><div id="recentes"></div></div>
+    <button class="btn sec" onclick="sincronizar(true)">🔄 Sincronizar agora</button>
+    <button class="btn hidden" id="btnInstalar" onclick="instalarApp()">📲 Instalar app</button>
+    <p class="muted" id="dicaInstalar">Pra instalar: Android/Chrome, menu ⋮ → “Instalar app”. iPhone/Safari, Compartilhar → “Adicionar à Tela de Início”.</p>
+  </section>
+
+  <section id="orcamento" class="hidden">
+    <div class="card"><h2>🧮 Novo orçamento</h2>
+      <label>Cliente</label><select id="orcCliente"></select>
+      <div class="row"><input id="orcClienteNovo" placeholder="Ou cliente rápido: nome"><input id="orcClienteTel" placeholder="Telefone"></div>
+      <label>Adicionar item da tabela</label><select id="orcItemSel"></select>
+      <div id="cemAreaWrap" class="hidden"><label>Área do DOCPREF (CEM-03)</label>
+        <select id="cemArea"><option value="500">1101-URBANO — R$ 500</option><option value="800">1101-MUNHOS — R$ 800</option><option value="1700">1106-ORURAL — R$ 1.700</option><option value="manual">Outra área — valor manual</option></select>
+        <input id="cemManual" type="number" step="0.01" placeholder="Valor manual R$" class="hidden"></div>
+      <div class="row"><div><label>Quantidade</label><input id="orcQtd" type="number" step="0.1" value="1"></div>
+      <div><label>Complexidade</label><select id="orcFator"><option value="1">Simples ×1</option><option value="1.5">Média ×1,5</option><option value="2">Difícil ×2</option></select></div></div>
+      <button class="btn sec" onclick="addItemOrc()">➕ Adicionar item</button>
+      <div id="orcItens"></div>
+      <div class="row"><div><label>Cobrança extra R$</label><input id="orcExtra" type="number" step="0.01" value="0" oninput="renderOrc()"></div>
+      <div><label>Desconto</label><div class="row"><input id="orcDesc" type="number" step="0.01" value="0" oninput="renderOrc()"><select id="orcDescTipo" onchange="renderOrc()"><option value="valor">R$</option><option value="pct">%</option></select></div></div></div>
+      <label>Status</label><select id="orcStatus"><option>Orçamento</option><option>Aprovado</option><option>Agendado</option><option>Executado</option><option>Recebido</option><option>Cancelado</option></select>
+      <label>Observações</label><textarea id="orcObs" rows="2"></textarea>
+      <div id="orcResumo"></div>
+      <button class="btn" onclick="salvarOrc()">💾 Salvar orçamento</button>
+      <button class="btn sec" onclick="copiarOrc()">📋 Copiar texto pro WhatsApp</button>
+    </div>
+    <div class="card"><h3>Novo tipo de serviço</h3>
+      <label>Nome</label><input id="novoServNome"><div class="row"><div><label>Preço R$</label><input id="novoServPreco" type="number" step="0.01"></div>
+      <div><label>Unidade</label><select id="novoServUn"><option>por un</option><option>por obra</option><option>por m</option><option>por h</option></select></div></div>
+      <button class="btn sec" onclick="salvarNovoServico()">Cadastrar serviço na tabela</button></div>
+  </section>
+
+  <section id="estoque" class="hidden">
+    <div class="card"><h2>📦 Almoxarifado</h2>
+      <label>Buscar material</label><input id="buscaMat" oninput="renderEstoque()" placeholder="Nome ou código">
+      <label>Margem sugerida sobre o custo %</label><input id="margem" type="number" value="40" onchange="localStorage.setItem('nexus_margem',this.value);renderEstoque()">
+      <div id="listaMat"></div></div>
+    <div class="card"><h3>Cadastrar material</h3>
+      <label>Nome</label><input id="matNome">
+      <div class="row"><div><label>Quantidade</label><input id="matQtd" type="number" step="0.1" value="1"></div>
+      <div><label>Onde está</label><select id="matOnde"><option>Casa Marco</option><option>Casa Vinícius</option><option>Obra/cliente</option><option>Outro</option></select></div></div>
+      <div class="row"><div><label>Custo unitário R$</label><input id="matCusto" type="number" step="0.01" oninput="sugerirVenda()"></div>
+      <div><label>Preço de venda R$</label><input id="matVenda" type="number" step="0.01" oninput="sugerirVenda()"></div></div>
+      <p id="matAlerta"></p>
+      <button class="btn" onclick="salvarMaterial()">💾 Salvar material</button></div>
+  </section>
+
+  <section id="clientes" class="hidden">
+    <div class="card"><h2>👥 Clientes</h2>
+      <label>Buscar</label><input id="buscaCli" oninput="renderClientes()" placeholder="Nome ou telefone">
+      <div id="listaCli"></div></div>
+    <div class="card"><h3 id="cliFormTitulo">Cadastrar cliente</h3>
+      <input type="hidden" id="cliId">
+      <label>Nome</label><input id="cliNome"><label>Telefone / WhatsApp</label><input id="cliTel">
+      <label>Endereço</label><input id="cliEnd">
+      <label>Origem</label><select id="cliOrigem"><option>Indicação</option><option>Cliente antigo</option><option>WhatsApp Nexus</option><option>Instagram</option><option>Cartão</option><option>Pedidos Cemig</option><option>Outro</option></select>
+      <label>Observações</label><textarea id="cliObs" rows="2"></textarea>
+      <button class="btn" onclick="salvarCliente()">💾 Salvar cliente</button>
+      <button class="btn sec" onclick="limparCliente()">Limpar / novo</button></div>
+    <div class="card hidden" id="fichaCli"></div>
+  </section>
+</main>
+<nav id="nav" class="hidden">
+  <button data-t="home" onclick="ir('home')">🏠 Início</button>
+  <button data-t="orcamento" onclick="ir('orcamento')">🧮 Orçamento</button>
+  <button data-t="estoque" onclick="ir('estoque')">📦 Estoque</button>
+  <button data-t="clientes" onclick="ir('clientes')">👥 Clientes</button>
+</nav>
+<script>
+var state={clients:[],prices:[],materials:[],quotes:[]};
+var orcItens=[]; var code=localStorage.getItem('nexus_code')||'';
+function $(id){return document.getElementById(id)}
+function brl(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function uid(p){return p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fila(){try{return JSON.parse(localStorage.getItem('nexus_fila')||'[]')}catch(e){return[]}}
+function setFila(f){localStorage.setItem('nexus_fila',JSON.stringify(f));infoSync()}
+function infoSync(msg){
+  var f=fila().length;
+  $('syncInfo').textContent=msg||((navigator.onLine?'Online':'Sem internet')+(f?' • '+f+' operação(ões) aguardando envio':' • tudo sincronizado ✓'));
+}
+function cacheState(){localStorage.setItem('nexus_state',JSON.stringify(state))}
+function loadCache(){try{var s=JSON.parse(localStorage.getItem('nexus_state')||'null');if(s)state=s}catch(e){}}
+var API_URL='https://script.google.com/macros/s/AKfycbz6gZrqZoNPnxqKxShhQnxAWT8leuNstgJB7fSSp_9-NeU1vdhAh7MfxqTR7D45_wMWQA/exec';
+function callServer(action,payload){
+  /* text/plain evita preflight CORS; corpo é JSON */
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:action,code:code,payload:payload||{}}),redirect:'follow'})
+  .then(function(r){return r.text()})
+  .then(function(t){
+    var j; try{j=JSON.parse(t)}catch(e){throw new Error('Resposta inválida do servidor')}
+    if(!j.ok)throw new Error(j.error||'Erro no servidor');
+    return j.data;
+  });
+}
+/* Operação: aplica local, enfileira e tenta enviar. ID gerado no cliente evita duplicidade no retry. */
+function operar(action,payload){
+  var f=fila(); f.push({action:action,payload:payload,at:Date.now()}); setFila(f);
+  return enviarFila();
+}
+var enviando=false;
+function enviarFila(){
+  if(enviando||!navigator.onLine) {infoSync();return Promise.resolve()}
+  var f=fila(); if(!f.length){infoSync();return Promise.resolve()}
+  enviando=true; infoSync('Sincronizando…');
+  var op=f[0];
+  return callServer(op.action,op.payload).then(function(r){
+    var f2=fila(); f2.shift(); setFila(f2); enviando=false;
+    if(r&&r.code&&op.action==='saveQuote'){var q=state.quotes.find(function(x){return x.id===op.payload.id});if(q)q.code=r.code;cacheState();renderTudo()}
+    return enviarFila();
+  }).catch(function(e){
+    enviando=false;
+    if(/Código de acesso/.test(e.message||'')){localStorage.removeItem('nexus_code');code='';mostrarLogin('Código inválido. Confira e tente de novo.')}
+    else infoSync('Sem conexão com a planilha • '+fila().length+' aguardando (tenta de novo sozinho)');
+  });
+}
+function sincronizar(manual){
+  return enviarFila().then(function(){
+    if(!navigator.onLine){infoSync();return}
+    infoSync('Atualizando da planilha…');
+    return callServer('getState',{}).then(function(s){
+      if(!fila().length){state=s;cacheState()}
+      renderTudo(); infoSync();
+    }).catch(function(e){
+      if(/Código de acesso/.test(e.message||'')) mostrarLogin('Código inválido. Confira e tente de novo.');
+      else infoSync('Não consegui atualizar agora • usando dados salvos no celular');
+    });
+  });
+}
+window.addEventListener('online',function(){sincronizar()});
+window.addEventListener('offline',function(){infoSync()});
+
+function mostrarLogin(erro){
+  ['home','orcamento','estoque','clientes','nav'].forEach(function(id){$(id).classList.add('hidden')});
+  $('login').classList.remove('hidden');
+  if(erro){$('loginErro').textContent=erro;$('loginErro').classList.remove('hidden')}
+}
+function entrar(){
+  code=$('codeInput').value.trim().toUpperCase();
+  if(!code)return;
+  localStorage.setItem('nexus_code',code);
+  $('login').classList.add('hidden');$('nav').classList.remove('hidden');ir('home');sincronizar(true);
+}
+function ir(tela){
+  ['home','orcamento','estoque','clientes'].forEach(function(id){$(id).classList.toggle('hidden',id!==tela)});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('ativo',b.dataset.t===tela)});
+  window.scrollTo(0,0);
+}
+function renderTudo(){renderHome();renderSelects();renderOrc();renderEstoque();renderClientes()}
+function renderHome(){
+  var pend=state.quotes.filter(function(q){return /lançar CEM/.test(q.pedidosRef||'')&&q.status!=='Cancelado'});
+  $('filaPedidos').innerHTML=pend.length?pend.map(function(q){
+    return '<div class="item"><b>'+esc(q.code||'Orçamento')+' — '+esc(q.client)+'</b><br><span class="muted">'+esc(q.pedidosRef)+'</span>'+
+    '<button class="btn sec" onclick="marcarLancado(\''+esc(q.id)+'\')">✅ Já lancei na Pedidos</button></div>'}).join('')
+    :'<p class="muted">Nada pendente. 🎉</p>';
+  var rec=state.quotes.slice(-8).reverse();
+  $('recentes').innerHTML=rec.length?rec.map(function(q){
+    return '<div class="linha"><span><b>'+esc(q.code||'')+'</b> '+esc(q.client)+'<br><span class="tag">'+esc(q.status)+'</span></span><b>'+brl(q.total)+'</b></div>'}).join('')
+    :'<p class="muted">Nenhum orçamento ainda.</p>';
+}
+function marcarLancado(id){
+  var q=state.quotes.find(function(x){return x.id===id});
+  if(q)q.pedidosRef=(q.pedidosRef||'').replace('lançar CEM na Pedidos','CEM lançado na Pedidos');
+  cacheState();renderHome();operar('markCemLaunched',{id:id});
+}
+function renderSelects(){
+  var atual=$('orcCliente').value;
+  $('orcCliente').innerHTML='<option value="">— escolher cliente —</option>'+state.clients.map(function(c){
+    return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join('');
+  if(atual)$('orcCliente').value=atual;
+  var campo=state.prices.filter(function(p){return p.category!=='Pedido Cemig'});
+  var cem=state.prices.filter(function(p){return p.category==='Pedido Cemig'});
+  function opts(list){return list.map(function(p){return '<option value="'+esc(p.code)+'">'+esc(p.code)+' '+esc(p.name)+' — '+brl(p.price)+'</option>'}).join('')}
+  $('orcItemSel').innerHTML='<optgroup label="🔧 Serviços de campo">'+opts(campo)+'</optgroup><optgroup label="⚡ Pedido Cemig">'+opts(cem)+'</optgroup>';
+  mudouItem();
+}
+function mudouItem(){
+  var p=state.prices.find(function(x){return x.code===$('orcItemSel').value});
+  var isCem=p&&p.category==='Pedido Cemig';
+  $('cemAreaWrap').classList.toggle('hidden',!p||p.code!=='CEM-03');
+  $('orcFator').disabled=!!isCem; if(isCem)$('orcFator').value='1';
+}
+document.addEventListener('change',function(e){
+  if(e.target.id==='orcItemSel')mudouItem();
+  if(e.target.id==='cemArea')$('cemManual').classList.toggle('hidden',e.target.value!=='manual');
+});
+function addItemOrc(){
+  var p=state.prices.find(function(x){return x.code===$('orcItemSel').value});
+  if(!p){alert('Escolha um item.');return}
+  var preco=p.price,nome=p.name;
+  if(p.code==='CEM-03'){
+    var area=$('cemArea');
+    if(area.value==='manual'){preco=Number($('cemManual').value)||0;nome+=' — outra área'}
+    else{preco=Number(area.value);nome+=' — '+area.options[area.selectedIndex].text.split(' — ')[0]}
+  }
+  orcItens.push({code:p.code,name:nome,unit:p.unit,price:preco,qty:Number($('orcQtd').value)||1,
+    factor:p.category==='Pedido Cemig'?1:Number($('orcFator').value),cem:p.category==='Pedido Cemig'});
+  renderOrc();
+}
+function totaisOrc(){
+  var campo=0,cem=0;
+  orcItens.forEach(function(i){var v=i.price*i.qty*i.factor;if(i.cem)cem+=v;else campo+=v});
+  var extra=Number($('orcExtra').value)||0;
+  var descV=Number($('orcDesc').value)||0;
+  var desc=$('orcDescTipo').value==='pct'?(campo+cem+extra)*descV/100:descV;
+  return{campo:campo,cem:cem,extra:extra,desc:desc,total:Math.max(0,campo+cem+extra-desc)};
+}
+function renderOrc(){
+  $('orcItens').innerHTML=orcItens.map(function(i,idx){
+    return '<div class="item"><b>'+esc(i.code)+' '+esc(i.name)+'</b><br><span class="muted">'+i.qty+' × '+brl(i.price)+
+    (i.factor>1?' × complexidade '+String(i.factor).replace('.',','):'')+'</span> = <b>'+brl(i.price*i.qty*i.factor)+'</b>'+
+    '<button class="btn sec" onclick="orcItens.splice('+idx+',1);renderOrc()">Remover</button></div>'}).join('')||'<p class="muted">Nenhum item ainda.</p>';
+  var t=totaisOrc();
+  $('orcResumo').innerHTML='<div class="linha"><span>Serviços de campo</span><b>'+brl(t.campo)+'</b></div>'+
+    '<div class="linha"><span>Pedido Cemig</span><b>'+brl(t.cem)+'</b></div>'+
+    (t.extra?'<div class="linha"><span>Extra</span><b>'+brl(t.extra)+'</b></div>':'')+
+    (t.desc?'<div class="linha"><span>Desconto</span><b>- '+brl(t.desc)+'</b></div>':'')+
+    '<p class="total">Total: '+brl(t.total)+'</p>'+
+    (orcItens.some(function(i){return i.code==='CEM-03'})?'<p class="muted">Dica: desconto de pacote vai no CEM-03.</p>':'');
+}
+function clienteDoOrc(){
+  var id=$('orcCliente').value;
+  var c=state.clients.find(function(x){return String(x.id)===String(id)});
+  if(c)return c;
+  var nome=$('orcClienteNovo').value.trim();
+  if(!nome)return null;
+  c={id:uid('cli'),name:nome,phone:$('orcClienteTel').value.trim(),address:'',origin:'Outro',notes:''};
+  state.clients.push(c);cacheState();operar('saveClient',c);renderSelects();$('orcCliente').value=c.id;
+  return c;
+}
+function textoOrc(c,t){
+  var linhas=['⚡ *Nexus — Orçamento*','Cliente: '+c.name,''];
+  orcItens.forEach(function(i){linhas.push('• '+i.name+' — '+i.qty+' × '+brl(i.price)+(i.factor>1?' (complexidade ×'+String(i.factor).replace('.',',')+')':'')+' = '+brl(i.price*i.qty*i.factor))});
+  if(t.extra)linhas.push('• Extra: '+brl(t.extra));
+  if(t.desc)linhas.push('• Desconto: - '+brl(t.desc));
+  linhas.push('','*Total: '+brl(t.total)+'*');
+  return linhas.join('\n');
+}
+function copiarOrc(){
+  var c=clienteDoOrc(); if(!c){alert('Escolha ou cadastre o cliente.');return}
+  var txt=textoOrc(c,totaisOrc());
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){alert('Texto copiado! Cola no WhatsApp do cliente.')});
+  else prompt('Copie o texto:',txt);
+}
+function salvarOrc(){
+  var c=clienteDoOrc(); if(!c){alert('Escolha ou cadastre o cliente.');return}
+  if(!orcItens.length){alert('Adicione pelo menos um item.');return}
+  var t=totaisOrc(),hasCem=orcItens.some(function(i){return i.cem});
+  var campo=orcItens.filter(function(i){return !i.cem});
+  var q={id:uid('orc'),code:'',date:new Date().toLocaleDateString('pt-BR'),client:c.name,phone:c.phone||'',local:c.address||'',
+    service:(campo.map(function(i){return i.qty+'× '+i.name}).join(', ')||'Pedido Cemig'),origin:c.origin||'',
+    total:t.total,status:$('orcStatus').value,notes:orcItens.map(function(i){return i.code+' '+i.name+' — '+i.qty+' × '+brl(i.price)+(i.factor>1?' ×'+i.factor:'')+' = '+brl(i.price*i.qty*i.factor)}).join('\n')+
+      (t.extra?'\nExtra: + '+brl(t.extra):'')+(t.desc?'\nDesconto: - '+brl(t.desc):'')+($('orcObs').value?'\n'+$('orcObs').value:''),
+    pedidosRef:hasCem?'lançar CEM na Pedidos':'',hasCem:hasCem};
+  state.quotes.push(q);cacheState();renderTudo();
+  operar('saveQuote',{id:q.id,clientName:q.client,phone:q.phone,local:q.local,serviceSummary:q.service,origin:q.origin,
+    total:q.total,status:q.status,notes:q.notes,hasCem:hasCem,date:q.date});
+  orcItens=[];$('orcExtra').value=0;$('orcDesc').value=0;$('orcObs').value='';renderOrc();
+  alert(navigator.onLine?'Orçamento salvo!':'Orçamento salvo no celular. Envia sozinho quando a internet voltar.');
+  ir('home');
+}
+function salvarNovoServico(){
+  var nome=$('novoServNome').value.trim(),preco=Number($('novoServPreco').value)||0;
+  if(!nome||!preco){alert('Preencha nome e preço.');return}
+  var item={code:'GER-'+uid('').slice(-4).toUpperCase(),name:nome,category:'Geral',unit:$('novoServUn').value,price:preco,notes:''};
+  state.prices.push(item);cacheState();renderSelects();
+  operar('savePriceItem',{name:nome,price:preco,unit:item.unit,category:'Geral'});
+  $('novoServNome').value='';$('novoServPreco').value='';alert('Serviço cadastrado na tabela!');
+}
+/* Almoxarifado */
+function margemAtual(){return Number(localStorage.getItem('nexus_margem')||40)}
+function sugerirVenda(){
+  var custo=Number($('matCusto').value)||0;
+  var sugerida=custo*(1+margemAtual()/100);
+  if(custo&&!Number($('matVenda').value))$('matVenda').value=sugerida.toFixed(2);
+  var venda=Number($('matVenda').value)||0;
+  $('matAlerta').innerHTML=!custo?'':(venda<custo?'<span class="alerta">⚠️ Prejuízo! Venda abaixo do custo. Sugerido: '+brl(sugerida)+'</span>'
+    :venda<sugerida?'<span class="muted">Abaixo da margem de '+margemAtual()+'%. Sugerido: '+brl(sugerida)+'</span>'
+    :'<span class="ok">✅ Margem ok. Sugerido: '+brl(sugerida)+'</span>');
+}
+function renderEstoque(){
+  $('margem').value=margemAtual();
+  var busca=($('buscaMat').value||'').toLowerCase();
+  var list=state.materials.filter(function(m){return !busca||(m.name+' '+m.notes).toLowerCase().indexOf(busca)>-1});
+  var totCusto=state.materials.reduce(function(s,m){return s+m.qty*m.cost},0);
+  var totVenda=state.materials.reduce(function(s,m){return s+m.qty*m.sale},0);
+  $('listaMat').innerHTML='<p class="muted">Em estoque: '+brl(totCusto)+' de custo • '+brl(totVenda)+' de venda</p>'+
+   (list.length?list.map(function(m){
+    var cod=(String(m.notes).match(/MAT-\d+/)||[''])[0];
+    return '<div class="item"><b>'+esc(cod)+' '+esc(m.name)+'</b> <span class="tag">'+esc(m.where)+'</span><br>'+
+    'Qtd: <b>'+m.qty+'</b> • Custo '+brl(m.cost)+' • Venda '+brl(m.sale)+
+    (m.sale<m.cost?' <span class="alerta">⚠️ prejuízo</span>':'')+
+    '<div class="row"><button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',1)">➕ Entrada</button>'+
+    '<button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',-1)">➖ Saída</button></div></div>'}).join('')
+   :'<p class="muted">Nenhum material ainda.</p>');
+}
+function ajustarEstoque(id,delta){
+  var m=state.materials.find(function(x){return String(x.id)===String(id)});
+  if(m)m.qty=Math.max(0,m.qty+delta);
+  cacheState();renderEstoque();operar('adjustStock',{id:id,delta:delta});
+}
+function salvarMaterial(){
+  var nome=$('matNome').value.trim(); if(!nome){alert('Nome do material.');return}
+  var custo=Number($('matCusto').value)||0,venda=Number($('matVenda').value)||0;
+  if(venda&&venda<custo&&!confirm('Preço de venda abaixo do custo (prejuízo). Salvar mesmo assim?'))return;
+  var m={id:uid('mat'),name:nome,qty:Number($('matQtd').value)||0,where:$('matOnde').value,cost:custo,
+    sale:venda||custo*(1+margemAtual()/100),state:'Novo',origin:'Compra Nexus',giveBack:'Não',notes:''};
+  state.materials.push(m);cacheState();renderEstoque();operar('saveMaterial',m);
+  $('matNome').value='';$('matCusto').value='';$('matVenda').value='';$('matAlerta').innerHTML='';
+  alert('Material salvo! O código MAT é gerado na planilha.');
+}
+/* Clientes */
+function renderClientes(){
+  var busca=($('buscaCli').value||'').toLowerCase();
+  var list=state.clients.filter(function(c){return !busca||(c.name+' '+c.phone).toLowerCase().indexOf(busca)>-1});
+  $('listaCli').innerHTML='<p class="muted">'+state.clients.length+' clientes cadastrados</p>'+list.slice(0,100).map(function(c){
+    return '<div class="item"><b>'+esc(c.name)+'</b>'+(c.phone?'<br><span class="muted">'+esc(c.phone)+'</span>':'')+
+    '<div class="row"><button class="btn sec" onclick="verCliente(\''+esc(c.id)+'\')">Ver ficha</button>'+
+    '<button class="btn sec" onclick="editarCliente(\''+esc(c.id)+'\')">Editar</button></div></div>'}).join('');
+}
+function verCliente(id){
+  var c=state.clients.find(function(x){return String(x.id)===String(id)}); if(!c)return;
+  var qs=state.quotes.filter(function(q){return q.client===c.name});
+  $('fichaCli').classList.remove('hidden');
+  $('fichaCli').innerHTML='<h3>'+esc(c.name)+'</h3><p class="muted">'+esc(c.phone||'sem telefone')+'<br>'+esc(c.address||'')+'<br>Origem: '+esc(c.origin||'')+'</p>'+
+    '<h4>Orçamentos</h4>'+(qs.length?qs.map(function(q){return '<div class="linha"><span><b>'+esc(q.code||'')+'</b> '+esc(q.service)+'<br><span class="tag">'+esc(q.status)+'</span></span><b>'+brl(q.total)+'</b></div>'}).join(''):'<p class="muted">Nenhum orçamento.</p>')+
+    '<button class="btn" onclick="orcParaCliente(\''+esc(c.id)+'\')">🧮 Novo orçamento pra ele</button>';
+  $('fichaCli').scrollIntoView({behavior:'smooth'});
+}
+function orcParaCliente(id){ir('orcamento');$('orcCliente').value=id}
+function editarCliente(id){
+  var c=state.clients.find(function(x){return String(x.id)===String(id)}); if(!c)return;
+  $('cliId').value=c.id;$('cliNome').value=c.name;$('cliTel').value=c.phone||'';$('cliEnd').value=c.address||'';
+  $('cliOrigem').value=c.origin||'Outro';$('cliObs').value=c.notes||'';$('cliFormTitulo').textContent='Editar cliente';
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function limparCliente(){$('cliId').value='';$('cliNome').value='';$('cliTel').value='';$('cliEnd').value='';$('cliObs').value='';$('cliFormTitulo').textContent='Cadastrar cliente'}
+function salvarCliente(){
+  var nome=$('cliNome').value.trim(); if(!nome){alert('Nome do cliente.');return}
+  var id=$('cliId').value||uid('cli');
+  var c={id:id,name:nome,phone:$('cliTel').value.trim(),address:$('cliEnd').value.trim(),origin:$('cliOrigem').value,notes:$('cliObs').value.trim()};
+  var i=state.clients.findIndex(function(x){return String(x.id)===String(id)});
+  if(i>-1)state.clients[i]=Object.assign({},state.clients[i],c);else state.clients.push(c);
+  cacheState();renderTudo();operar('saveClient',c);limparCliente();alert('Cliente salvo!');
+}
+/* Início */
+loadCache();
+if(code){$('nav').classList.remove('hidden');ir('home');renderTudo();infoSync();sincronizar()}
+else mostrarLogin();
+
+/* PWA: service worker + instalação */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+var promptInstalar=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); promptInstalar=e;
+  var b=document.getElementById('btnInstalar'); if(b)b.classList.remove('hidden');
+});
+function instalarApp(){
+  if(!promptInstalar)return;
+  promptInstalar.prompt();
+  promptInstalar.userChoice.then(function(){promptInstalar=null;
+    var b=document.getElementById('btnInstalar'); if(b)b.classList.add('hidden');});
+}
+window.addEventListener('appinstalled',function(){
+  var b=document.getElementById('btnInstalar'); if(b)b.classList.add('hidden');
+  var d=document.getElementById('dicaInstalar'); if(d)d.textContent='App instalado ✓ Abre offline; sincroniza quando a internet voltar.';
+});
+</script>
+</body>
+</html>

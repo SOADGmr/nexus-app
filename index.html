@@ -13,23 +13,23 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>App da Nexus</title>
 <style>
-:root{--azul:#0b2a5b;--azul2:#123a75;--laranja:#f97316;--laranja2:#ea580c;--verde:#15803d;--fundo:#eef2f8;--cartao:#fff;--texto:#101d33;--muted:#4b5a72;--borda:#c9d4e6;--raio:20px;--sombra:0 6px 24px rgba(11,42,91,.10)}
+:root{--azul:#0b2a5b;--azul2:#123a75;--laranja:#f97316;--laranja2:#ea580c;--verde:#15803d;--fundo:#eef2f8;--cartao:#fff;--texto:#101d33;--muted:#4b5a72;--borda:#c9d4e6;--raio:14px;--sombra:0 2px 10px rgba(11,42,91,.08)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#dbe6f7 0,var(--fundo) 220px);color:var(--texto);font-size:17px;line-height:1.45}
-header{background:linear-gradient(135deg,var(--azul) 0,var(--azul2) 70%,#1d4e9e 100%);color:#fff;padding:18px 16px 20px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px rgba(11,42,91,.35);border-bottom:4px solid var(--laranja)}
+header{background:linear-gradient(135deg,var(--azul) 0,var(--azul2) 70%,#1d4e9e 100%);color:#fff;padding:10px 12px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px rgba(11,42,91,.35);border-bottom:4px solid var(--laranja)}
 header .marca{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
-header .raio{font-size:34px;background:var(--laranja);width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:16px;box-shadow:0 4px 14px rgba(249,115,22,.55);flex:none}
+header .raio{font-size:24px;background:var(--laranja);width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:16px;box-shadow:0 4px 14px rgba(249,115,22,.55);flex:none}
 header h1{margin:0;font-size:25px;letter-spacing:.2px}
 header p{margin:6px 0 0;font-size:15px;font-weight:700;background:rgba(255,255,255,.16);display:inline-block;padding:5px 12px 5px 10px;border-radius:999px}
 header p::before{content:"● ";color:#4ade80}
 header p.off::before{color:#fbbf24}
-main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
-.card{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:20px 18px;margin:16px 0;box-shadow:var(--sombra)}
+main{max-width:760px;margin:0 auto;padding:10px 10px 96px}
+.card{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:12px;margin:10px 0;box-shadow:var(--sombra)}
 .card h2{margin:0 0 6px;font-size:24px;color:var(--azul)}
 .card h3{margin:0 0 10px;font-size:20px;color:var(--azul)}
-.bigbtn{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;border:0;border-radius:24px;padding:20px;margin:14px 0;color:#fff;font-size:25px;font-weight:900;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(11,42,91,.22)}
+.bigbtn{display:flex;align-items:center;gap:16px;width:100%;min-height:72px;border:0;border-radius:16px;padding:12px;margin:8px 0;color:#fff;font-size:25px;font-weight:900;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(11,42,91,.22)}
 .bigbtn:active{transform:scale(.985)}
-.bigbtn .icone{font-size:38px;background:rgba(255,255,255,.22);width:68px;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.bigbtn .icone{font-size:26px;background:rgba(255,255,255,.22);width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
 .bigbtn small{display:block;font-size:16px;font-weight:600;opacity:.95;margin-top:4px}
 .bigbtn .seta{margin-left:auto;font-size:30px;opacity:.85}
 .b-orc{background:linear-gradient(135deg,var(--laranja),var(--laranja2))}
@@ -37,27 +37,27 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
 .b-cli{background:linear-gradient(135deg,#16a34a,#166534)}
 button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
-.btn{background:linear-gradient(135deg,var(--azul2),var(--azul));color:#fff;border:0;border-radius:16px;padding:16px;min-height:56px;font-size:18px;font-weight:800;width:100%;margin:10px 0;box-shadow:0 4px 14px rgba(11,42,91,.25)}
+.btn{background:linear-gradient(135deg,var(--azul2),var(--azul));color:#fff;border:0;border-radius:12px;padding:10px;min-height:50px;font-size:18px;font-weight:800;width:100%;margin:10px 0;box-shadow:0 4px 14px rgba(11,42,91,.25)}
 .btn:active{transform:scale(.99)}
 .btn.sec{background:#e3ebfa;color:var(--azul);box-shadow:none;border:2px solid #b9cbe9}
 .btn.perigo{background:#dc2626;color:#fff}
 .btn.excluir{background:#fff5f5;color:#b91c1c;border:2px solid #f3b8b8;box-shadow:none;min-height:52px;font-size:16px}
 .btn:disabled{opacity:.5}
 .statusSel{width:auto;min-height:52px;padding:10px 14px;border:2px solid #b9cbe9;border-radius:999px;font-weight:800;font-size:16px;background:#e3ebfa;color:var(--azul)}
-label{display:block;font-weight:800;margin:16px 0 6px;color:var(--azul);font-size:16px}
-input,select,textarea{width:100%;min-height:56px;padding:14px;border:2px solid var(--borda);border-radius:14px;font:inherit;font-size:17px;background:#fff;color:var(--texto)}
+label{display:block;font-weight:800;margin:10px 0 4px;color:var(--azul);font-size:16px}
+input,select,textarea{width:100%;min-height:50px;padding:10px;border:2px solid var(--borda);border-radius:14px;font:inherit;font-size:17px;background:#fff;color:var(--texto)}
 textarea{min-height:64px}
 .row{display:flex;gap:12px}.row>*{flex:1;min-width:0}
 .muted{color:var(--muted);font-size:15px}
 .vazio{text-align:center;color:var(--muted);font-size:16px;padding:22px 10px;background:#f4f7fd;border:2px dashed var(--borda);border-radius:16px;margin:8px 0}
 .total{font-size:36px;font-weight:900;color:var(--azul);background:#fff7ed;border:2px solid #fed7aa;border-radius:16px;padding:14px 16px;margin:14px 0 4px}
-.item{border:2px solid var(--borda);border-radius:18px;padding:16px;margin:12px 0;background:#fbfcff;font-size:17px}
+.item{border:1px solid var(--borda);border-radius:12px;padding:10px;margin:8px 0;background:#fbfcff;font-size:17px}
 .item b{color:var(--azul)}
 .tag{display:inline-block;background:#e3ebfa;color:var(--azul);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800;margin:3px}
 .alerta{display:block;background:#fef2f2;border:2px solid #f3b8b8;color:#991b1b;border-radius:14px;padding:14px;font-weight:800}
 .ok{display:block;background:#f0fdf4;border:2px solid #86efac;color:#166534;border-radius:14px;padding:14px;font-weight:800}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--borda);display:flex;z-index:10;box-shadow:0 -6px 20px rgba(11,42,91,.14);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;background:#fff;min-height:72px;padding:8px 2px;font-weight:800;font-size:15px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button{flex:1;border:0;background:#fff;min-height:60px;padding:8px 2px;font-weight:800;font-size:15px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button .nic{font-size:26px;line-height:1}
 nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 var(--laranja)}
 .hidden{display:none!important}
@@ -68,6 +68,7 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
 #login label{text-align:left}
 #codeInput{text-align:center;font-size:22px;font-weight:800;letter-spacing:1px;min-height:64px}
 @media(max-width:420px){.row{flex-direction:column}.row>*{width:100%}.bigbtn{font-size:23px}header h1{font-size:22px}}
+.subnav{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.subnav button{flex:1;min-height:48px;border:2px solid var(--borda);background:#fff;border-radius:999px;font-weight:800;color:var(--muted);padding:6px 4px;font-size:15px}.subnav button.ativo{background:var(--azul);color:#fff;border-color:var(--azul)}.falta{color:#b45309;font-weight:700;font-size:14px}.sugestao{background:#fff7ed;border:2px solid #fed7aa;border-radius:12px;padding:10px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -93,12 +94,14 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
   </section>
 
   <section id="orcamento" class="hidden">
-    <div class="card"><h2>🧮 Novo orçamento</h2>
+    <div class="subnav" id="subOrc"><button data-s="novo" class="ativo" onclick="sub('orc','novo')">Novo</button><button data-s="abertos" onclick="sub('orc','abertos')">Abertos</button></div>
+    <div id="orcAbertos" class="card hidden"><h3>Orçamentos abertos</h3><div id="listaAbertos"></div></div>
+    <div class="card" id="orcNovoCard"><h2>🧮 Novo orçamento</h2>
       <label>Cliente</label><select id="orcCliente"></select>
-      <div class="row"><input id="orcClienteNovo" placeholder="Ou cliente rápido: nome"><input id="orcClienteTel" placeholder="Telefone"></div>
+      <div class="row"><input id="orcClienteNovo" placeholder="Ou cliente rápido: nome" oninput="sugerirCliente()"><input id="orcClienteTel" placeholder="Telefone"></div><div id="sugCliente"></div>
       <label>Adicionar item da tabela</label><select id="orcItemSel"></select>
       <div id="cemAreaWrap" class="hidden"><label>Área do DOCPREF (CEM-03)</label>
-        <select id="cemArea"><option value="500">1101-URBANO — R$ 500</option><option value="800">1101-MUNHOS — R$ 800</option><option value="1700">1106-ORURAL — R$ 1.700</option><option value="manual">Outra área — valor manual</option></select>
+        <select id="cemArea"><optgroup label="São João Del Rei"><option value="200">1101-URBANO — Urbano — R$ 200</option><option value="300">1101-GOIABE — Goiabeira — R$ 300</option><option value="500">1101-MUNHOS — Munhos — R$ 500</option><option value="300">1101-EMBOAB — Emboabas — R$ 300</option><option value="500">1101-FEXXXX — Fé — R$ 500</option><option value="300">1101-CABURU — Caburu — R$ 300</option><option value="300">1101-COLBGO — Colônia do Bengo — R$ 300</option><option value="500">1101-ENGSER — Engenho de Serra — R$ 500</option><option value="300">1101-CANELA — Canela — R$ 300</option><option value="500">1101-VALNOV — Valo Novo — R$ 500</option><option value="500">1101-BAIAXX — Baía — R$ 500</option><option value="300">1101-ARCANG — Arcangelo — R$ 300</option><option value="700">1101-MORGRD — Morro Grande — R$ 700</option><option value="700">1101-CARVOE — Carvoeiro — R$ 700</option><option value="300">1101-COGAND — Corrego do André — R$ 300</option><option value="700">1101-BRUMAD — Brumado — R$ 700</option><option value="500">1101-MUMBER — Mumberra — R$ 500</option><option value="700">1101-TRINDD — Trindade — R$ 700</option><option value="300">1101-RIOACM — Rio Acima — R$ 300</option><option value="300">1101-JAGUAR — Jaguara — R$ 300</option><option value="300">1101-JANUAR — Januário — R$ 300</option><option value="1200">1101-ORURAL — Outro Rural — R$ 1200</option></optgroup><optgroup label="Coronel Xavier Chaves"><option value="500">1114-URBANO — Urbano — R$ 500</option><option value="700">1114-SAOCTN — São Caetano — R$ 700</option><option value="700">1114-TVOPRA — Trevo de Prados — R$ 700</option><option value="700">1114-CACHOE — Cachoeira — R$ 700</option><option value="1200">1114-AGUALP — Água Limpa — R$ 1200</option><option value="700">1114-COLFZD — Colônia do Felizardo — R$ 700</option><option value="1700">1114-ORURAL — Outro Rural — R$ 1700</option></optgroup><optgroup label="Tiradentes"><option value="500">1106-URBANO — Urbano — R$ 500</option><option value="700">1106-ELVAS — Povoado Elvas — R$ 700</option><option value="1200">1106-ELVRUL — Elvas Rural — R$ 1200</option><option value="1200">1106-BANANL — Bananal — R$ 1200</option><option value="700">1106-BELVST — Bela Vista — R$ 700</option><option value="1200">1106-BRXXXX — BR — R$ 1200</option><option value="1700">1106-ORURAL — Outro Rural — R$ 1700</option></optgroup><option value="manual">Outra área — valor manual</option></select>
         <input id="cemManual" type="number" step="0.01" placeholder="Valor manual R$" class="hidden"></div>
       <div class="row"><div><label>Quantidade</label><input id="orcQtd" type="number" step="0.1" value="1"></div>
       <div><label>Complexidade</label><select id="orcFator"><option value="1">Simples ×1</option><option value="1.5">Média ×1,5</option><option value="2">Difícil ×2</option></select></div></div>
@@ -112,18 +115,19 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
       <button class="btn" onclick="salvarOrc()">💾 Salvar orçamento</button>
       <button class="btn sec" onclick="copiarOrc()">📋 Copiar texto pro WhatsApp</button>
     </div>
-    <div class="card"><h3>Novo tipo de serviço</h3>
+    <div class="card" id="orcNovoServCard"><h3>Novo tipo de serviço</h3>
       <label>Nome</label><input id="novoServNome"><div class="row"><div><label>Preço R$</label><input id="novoServPreco" type="number" step="0.01"></div>
       <div><label>Unidade</label><select id="novoServUn"><option>por un</option><option>por obra</option><option>por m</option><option>por h</option></select></div></div>
       <button class="btn sec" onclick="salvarNovoServico()">Cadastrar serviço na tabela</button></div>
   </section>
 
   <section id="estoque" class="hidden">
-    <div class="card"><h2>📦 Almoxarifado</h2>
+    <div class="subnav" id="subEst"><button data-s="itens" class="ativo" onclick="sub('est','itens')">Em Estoque</button><button data-s="falta" onclick="sub('est','falta')">Em Falta</button><button data-s="cadastrar" onclick="sub('est','cadastrar')">Cadastrar</button></div>
+    <div class="card" id="estListaCard"><h2>📦 Almoxarifado</h2>
       <label>Buscar material</label><input id="buscaMat" oninput="renderEstoque()" placeholder="Nome ou código">
       <label>Margem sugerida sobre o custo %</label><input id="margem" type="number" value="40" onchange="localStorage.setItem('nexus_margem',this.value);renderEstoque()">
       <div id="listaMat"></div></div>
-    <div class="card"><h3>Cadastrar material</h3>
+    <div class="card hidden" id="estCadCard"><h3>Cadastrar material</h3>
       <label>Nome</label><input id="matNome">
       <div class="row"><div><label>Quantidade</label><input id="matQtd" type="number" step="0.1" value="1"></div>
       <div><label>Onde está</label><select id="matOnde"><option>Casa Marco</option><option>Casa Vinícius</option><option>Obra/cliente</option><option>Outro</option></select></div></div>
@@ -134,12 +138,13 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
   </section>
 
   <section id="clientes" class="hidden">
-    <div class="card"><h2>👥 Clientes</h2>
+    <div class="subnav" id="subCli"><button data-s="cadastrar" onclick="sub('cli','cadastrar')">Cadastrar</button><button data-s="verificados" onclick="sub('cli','verificados')">Verificados</button><button data-s="pendentes" class="ativo" onclick="sub('cli','pendentes')">Pendentes</button></div>
+    <div class="card" id="cliListaCard"><h2>👥 Clientes</h2>
       <label>Buscar</label><input id="buscaCli" oninput="renderClientes()" placeholder="Nome ou telefone">
       <div id="listaCli"></div></div>
-    <div class="card"><h3 id="cliFormTitulo">Cadastrar cliente</h3>
+    <div class="card hidden" id="cliFormCard"><h3 id="cliFormTitulo">Cadastrar cliente</h3>
       <input type="hidden" id="cliId">
-      <label>Nome</label><input id="cliNome"><label>Telefone / WhatsApp</label><input id="cliTel">
+      <label>Nome</label><input id="cliNome"><label>CPF / CNPJ</label><input id="cliCpf" inputmode="numeric" placeholder="Só números ou formatado"><label>Telefone / WhatsApp</label><input id="cliTel">
       <label>Endereço</label><input id="cliEnd">
       <label>Origem</label><select id="cliOrigem"><option>Indicação</option><option>Cliente antigo</option><option>WhatsApp Nexus</option><option>Instagram</option><option>Cartão</option><option>Pedidos Cemig</option><option>Outro</option></select>
       <label>Observações</label><textarea id="cliObs" rows="2"></textarea>
@@ -235,7 +240,47 @@ function ir(tela){
   document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('ativo',b.dataset.t===tela)});
   window.scrollTo(0,0);
 }
-function renderTudo(){renderHome();renderSelects();renderOrc();renderEstoque();renderClientes()}
+
+/* Submenus + dedupe + verificado */
+var subAtual={orc:'novo',est:'itens',cli:'pendentes'};
+function sub(menu,qual){
+  subAtual[menu]=qual;
+  var nav={orc:'subOrc',est:'subEst',cli:'subCli'}[menu];
+  document.querySelectorAll('#'+nav+' button').forEach(function(b){b.classList.toggle('ativo',b.dataset.s===qual)});
+  if(menu==='orc'){$('orcNovoCard').classList.toggle('hidden',qual!=='novo');$('orcNovoServCard').classList.toggle('hidden',qual!=='novo');$('orcAbertos').classList.toggle('hidden',qual!=='abertos');renderAbertos()}
+  if(menu==='est'){$('estListaCard').classList.toggle('hidden',qual==='cadastrar');$('estCadCard').classList.toggle('hidden',qual!=='cadastrar');renderEstoque()}
+  if(menu==='cli'){$('cliListaCard').classList.toggle('hidden',qual==='cadastrar');$('cliFormCard').classList.toggle('hidden',qual!=='cadastrar');renderClientes()}
+}
+function renderAbertos(){
+  var abertos=state.quotes.filter(function(q){return ['Recebido','Cancelado'].indexOf(q.status)===-1});
+  $('listaAbertos').innerHTML=abertos.length?abertos.slice().reverse().map(function(q){return quoteLinha(q,false)}).join(''):'<p class="vazio">Nenhum orçamento aberto. 🎉</p>';
+}
+function normNome(n){return String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function similaridade(a,b){
+  a=normNome(a);b=normNome(b);if(!a||!b)return 0;if(a===b)return 1;
+  var ta=a.split(' '),tb=b.split(' ');
+  var comuns=ta.filter(function(t){return tb.indexOf(t)>-1}).length;
+  var jaccard=comuns/Math.max(ta.length,tb.length);
+  if(b.indexOf(a)>-1||a.indexOf(b)>-1)return Math.max(jaccard,.85);
+  return jaccard;
+}
+function acharSimilar(nome){
+  var melhor=null,score=0;
+  state.clients.forEach(function(c){var sc=similaridade(nome,c.name);if(sc>score){score=sc;melhor=c}});
+  return score>=0.6?{cliente:melhor,score:score}:null;
+}
+function sugerirCliente(){
+  var nome=$('orcClienteNovo').value.trim();
+  if(nome.length<3){$('sugCliente').innerHTML='';return}
+  var achado=acharSimilar(nome);
+  $('sugCliente').innerHTML=achado?'<div class="sugestao">⚠️ Já existe <b>'+esc(achado.cliente.name)+'</b>'+(achado.cliente.phone?' ('+esc(achado.cliente.phone)+')':'')+' no sistema. É ele?<button class="btn sec" onclick="usarExistente(\''+esc(achado.cliente.id)+'\')">Usar o cliente existente</button></div>':'';
+}
+function usarExistente(id){$('orcCliente').value=id;$('orcClienteNovo').value='';$('orcClienteTel').value='';$('sugCliente').innerHTML=''}
+function faltasCliente(c){
+  var f=[];if(!String(c.cpf||'').trim())f.push('CPF/CNPJ');if(!String(c.phone||'').trim())f.push('telefone');if(!String(c.address||'').trim())f.push('endereço');return f;
+}
+function clienteVerificado(c){return faltasCliente(c).length===0}
+function renderTudo(){renderHome();renderSelects();renderOrc();renderEstoque();renderClientes();renderAbertos()}
 function renderHome(){
   var pend=state.quotes.filter(function(q){return /lançar CEM/.test(q.pedidosRef||'')&&q.status!=='Cancelado'});
   $('filaPedidos').innerHTML=pend.length?pend.map(function(q){
@@ -338,7 +383,13 @@ function clienteDoOrc(){
   if(c)return c;
   var nome=$('orcClienteNovo').value.trim();
   if(!nome)return null;
-  c={id:uid('cli'),name:nome,phone:$('orcClienteTel').value.trim(),address:'',origin:'Outro',notes:''};
+  var achado=acharSimilar(nome);
+  if(achado&&achado.score>=0.85){
+    if(confirm('Já existe "'+achado.cliente.name+'" no sistema. Usar esse cliente em vez de criar outro?')){usarExistente(achado.cliente.id);return achado.cliente}
+  } else if(achado){
+    if(confirm('Parece com "'+achado.cliente.name+'" que já existe. É o mesmo cliente? OK = usar existente, Cancelar = criar novo.')){usarExistente(achado.cliente.id);return achado.cliente}
+  }
+  c={id:uid('cli'),name:nome,phone:$('orcClienteTel').value.trim(),address:'',origin:'Outro',notes:'',cpf:''};
   state.clients.push(c);cacheState();operar('saveClient',c);renderSelects();$('orcCliente').value=c.id;
   return c;
 }
@@ -395,7 +446,7 @@ function sugerirVenda(){
 function renderEstoque(){
   $('margem').value=margemAtual();
   var busca=($('buscaMat').value||'').toLowerCase();
-  var list=state.materials.filter(function(m){return !busca||(m.name+' '+m.notes).toLowerCase().indexOf(busca)>-1});
+  var list=state.materials.filter(function(m){return (subAtual.est==='falta'?Number(m.qty)===0:Number(m.qty)>0)&&(!busca||(m.name+' '+m.notes).toLowerCase().indexOf(busca)>-1)});
   var totCusto=state.materials.reduce(function(s,m){return s+m.qty*m.cost},0);
   var totVenda=state.materials.reduce(function(s,m){return s+m.qty*m.sale},0);
   $('listaMat').innerHTML='<p class="muted">Em estoque: '+brl(totCusto)+' de custo • '+brl(totVenda)+' de venda</p>'+
@@ -407,7 +458,7 @@ function renderEstoque(){
     '<div class="row"><button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',1)">➕ Entrada</button>'+
     '<button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',-1)">➖ Saída</button></div>'+
     '<button class="btn excluir" onclick="excluirItem(\'material\',\''+esc(m.id)+'\',\''+esc(m.name).replace(/'/g,"\\'")+'\')">🗑️ Excluir material</button></div>'}).join('')
-   :'<p class="vazio">Nenhum material ainda.<br>Cadastre o primeiro aqui embaixo.</p>');
+   :(subAtual.est==='falta'?'<p class="vazio">Nada em falta. 🎉</p>':'<p class="vazio">Nenhum material em estoque.<br>Use a aba Cadastrar.</p>'));
 }
 function ajustarEstoque(id,delta){
   var m=state.materials.find(function(x){return String(x.id)===String(id)});
@@ -427,9 +478,9 @@ function salvarMaterial(){
 /* Clientes */
 function renderClientes(){
   var busca=($('buscaCli').value||'').toLowerCase();
-  var list=state.clients.filter(function(c){return !busca||(c.name+' '+c.phone).toLowerCase().indexOf(busca)>-1});
-  $('listaCli').innerHTML='<p class="muted">'+state.clients.length+' clientes cadastrados</p>'+list.slice(0,100).map(function(c){
-    return '<div class="item"><b>'+esc(c.name)+'</b>'+(c.phone?'<br><span class="muted">'+esc(c.phone)+'</span>':'')+
+  var list=state.clients.filter(function(c){return (subAtual.cli==='verificados'?clienteVerificado(c):!clienteVerificado(c))&&(!busca||(c.name+' '+c.phone+' '+(c.cpf||'')).toLowerCase().indexOf(busca)>-1)});
+  $('listaCli').innerHTML='<p class="muted">'+state.clients.length+' cadastrados • '+state.clients.filter(clienteVerificado).length+' verificados • '+state.clients.filter(function(c){return !clienteVerificado(c)}).length+' pendentes</p>'+list.slice(0,100).map(function(c){
+    return '<div class="item"><b>'+esc(c.name)+'</b>'+(clienteVerificado(c)?' <span class="tag">✓ verificado</span>':'<br><span class="falta">Falta: '+faltasCliente(c).join(', ')+'</span>')+(c.phone?'<br><span class="muted">'+esc(c.phone)+'</span>':'')+
     '<div class="row"><button class="btn sec" onclick="verCliente(\''+esc(c.id)+'\')">Ver ficha</button>'+
     '<button class="btn sec" onclick="editarCliente(\''+esc(c.id)+'\')">Editar</button></div>'+
     '<button class="btn excluir" onclick="excluirItem(\'cliente\',\''+esc(c.id)+'\',\''+esc(c.name).replace(/'/g,"\\'")+'\')">🗑️ Excluir cliente</button></div>'}).join('');
@@ -446,15 +497,15 @@ function verCliente(id){
 function orcParaCliente(id){ir('orcamento');$('orcCliente').value=id}
 function editarCliente(id){
   var c=state.clients.find(function(x){return String(x.id)===String(id)}); if(!c)return;
-  $('cliId').value=c.id;$('cliNome').value=c.name;$('cliTel').value=c.phone||'';$('cliEnd').value=c.address||'';
+  $('cliId').value=c.id;$('cliNome').value=c.name;$('cliCpf').value=c.cpf||'';sub('cli','cadastrar');$('cliTel').value=c.phone||'';$('cliEnd').value=c.address||'';
   $('cliOrigem').value=c.origin||'Outro';$('cliObs').value=c.notes||'';$('cliFormTitulo').textContent='Editar cliente';
   window.scrollTo(0,document.body.scrollHeight);
 }
-function limparCliente(){$('cliId').value='';$('cliNome').value='';$('cliTel').value='';$('cliEnd').value='';$('cliObs').value='';$('cliFormTitulo').textContent='Cadastrar cliente'}
+function limparCliente(){$('cliId').value='';$('cliNome').value='';$('cliCpf').value='';$('cliTel').value='';$('cliEnd').value='';$('cliObs').value='';$('cliFormTitulo').textContent='Cadastrar cliente'}
 function salvarCliente(){
   var nome=$('cliNome').value.trim(); if(!nome){alert('Nome do cliente.');return}
   var id=$('cliId').value||uid('cli');
-  var c={id:id,name:nome,phone:$('cliTel').value.trim(),address:$('cliEnd').value.trim(),origin:$('cliOrigem').value,notes:$('cliObs').value.trim()};
+  var c={id:id,name:nome,cpf:$('cliCpf').value.trim(),phone:$('cliTel').value.trim(),address:$('cliEnd').value.trim(),origin:$('cliOrigem').value,notes:$('cliObs').value.trim()};
   var i=state.clients.findIndex(function(x){return String(x.id)===String(id)});
   if(i>-1)state.clients[i]=Object.assign({},state.clients[i],c);else state.clients.push(c);
   cacheState();renderTudo();operar('saveClient',c);limparCliente();alert('Cliente salvo!');

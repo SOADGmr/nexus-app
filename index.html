@@ -69,13 +69,29 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
 #codeInput{text-align:center;font-size:22px;font-weight:800;letter-spacing:1px;min-height:64px}
 @media(max-width:420px){.row{flex-direction:column}.row>*{width:100%}.bigbtn{font-size:23px}header h1{font-size:22px}}
 .subnav{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.subnav button{flex:1;min-height:48px;border:2px solid var(--borda);background:#fff;border-radius:999px;font-weight:800;color:var(--muted);padding:6px 4px;font-size:15px}.subnav button.ativo{background:var(--azul);color:#fff;border-color:var(--azul)}.falta{color:#b45309;font-weight:700;font-size:14px}.sugestao{background:#fff7ed;border:2px solid #fed7aa;border-radius:12px;padding:10px;margin:8px 0}
+.ic{width:22px;height:22px;fill:currentColor;vertical-align:-5px;flex:none}
+header .raio .ic{width:26px;height:26px;color:#fff}
+#login .raioG .ic{width:52px;height:52px;color:#fff}
+.bigbtn .icone .ic{width:30px;height:30px;color:#fff}
+nav button .nic{display:flex}nav button .nic .ic{width:26px;height:26px}
+.card h2 .ic{width:26px;height:26px;vertical-align:-4px}
+.btn .ic{margin-right:6px}
+.cliRow{display:flex;align-items:center;gap:6px;border:1px solid var(--borda);border-radius:12px;padding:6px 6px 6px 12px;margin:6px 0;background:#fbfcff}
+.cliInfo{flex:1;min-width:0}
+.cliNome{font-weight:800;color:var(--azul);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cliSub{font-size:13px;line-height:1.3}
+.cliAcoes{display:flex;gap:2px;flex:none}
+.iconBtn{width:44px;height:44px;min-width:44px;border:0;border-radius:10px;background:#e3ebfa;color:var(--azul);display:flex;align-items:center;justify-content:center;padding:0}
+.iconBtn:active{transform:scale(.95)}
+.iconBtn.perigo{background:#fff5f5;color:#b91c1c}
+.iconBtn .ic{width:23px;height:23px;vertical-align:0}
 </style>
 </head>
 <body>
-<header><div class="marca"><div class="raio">⚡</div><div><h1>App da Nexus</h1><p id="syncInfo">Carregando…</p></div></div></header>
+<header><div class="marca"><div class="raio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C15.96 15.55 12.83 19 11 21z"/></svg></div><div><h1>App da Nexus</h1><p id="syncInfo">Carregando…</p></div></div></header>
 <main>
   <section id="login" class="card hidden">
-    <div class="raioG">⚡</div><h2>Código de acesso</h2>
+    <div class="raioG"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C15.96 15.55 12.83 19 11 21z"/></svg></div><h2>Código de acesso</h2>
     <p class="muted">Digite o código da Nexus. Ele fica salvo neste celular.</p>
     <label>Código</label><input id="codeInput" autocomplete="off" placeholder="Digite o código">
     <button class="btn" onclick="entrar()">Entrar</button>
@@ -83,20 +99,20 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
   </section>
 
   <section id="home" class="hidden">
-    <button class="bigbtn b-orc" onclick="ir('orcamento')"><span class="icone">🧮</span><span>Orçamento<small>Montar na obra e mandar pro cliente</small></span><span class="seta">›</span></button>
-    <button class="bigbtn b-est" onclick="ir('estoque')"><span class="icone">📦</span><span>Almoxarifado<small>Material, quantidade e preço de venda</small></span><span class="seta">›</span></button>
-    <button class="bigbtn b-cli" onclick="ir('clientes')"><span class="icone">👥</span><span>Clientes<small>Buscar, cadastrar e ver orçamentos</small></span><span class="seta">›</span></button>
+    <button class="bigbtn b-orc" onclick="ir('orcamento')"><span class="icone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM10 17H7v-2h3v2zm0-4H7v-2h3v2zm0-4H7V7h3v2zm7 8h-3v-2h3v2zm0-4h-3v-2h3v2zm0-4h-3V7h3v2z"/></svg></span><span>Orçamento<small>Montar na obra e mandar pro cliente</small></span><span class="seta">›</span></button>
+    <button class="bigbtn b-est" onclick="ir('estoque')"><span class="icone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/></svg></span><span>Almoxarifado<small>Material, quantidade e preço de venda</small></span><span class="seta">›</span></button>
+    <button class="bigbtn b-cli" onclick="ir('clientes')"><span class="icone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span><span>Clientes<small>Buscar, cadastrar e ver orçamentos</small></span><span class="seta">›</span></button>
     <div class="card"><h3>Fila da Pedidos</h3><div id="filaPedidos"></div></div>
     <div class="card"><h3>Orçamentos recentes</h3><div id="recentes"></div></div>
-    <button class="btn sec" onclick="sincronizar(true)">🔄 Sincronizar agora</button>
-    <button class="btn hidden" id="btnInstalar" onclick="instalarApp()">📲 Instalar app</button>
+    <button class="btn sec" onclick="sincronizar(true)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg> Sincronizar agora</button>
+    <button class="btn hidden" id="btnInstalar" onclick="instalarApp()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Instalar app</button>
     <p class="muted" id="dicaInstalar">Pra instalar: Android/Chrome, menu ⋮ → “Instalar app”. iPhone/Safari, Compartilhar → “Adicionar à Tela de Início”.</p>
   </section>
 
   <section id="orcamento" class="hidden">
     <div class="subnav" id="subOrc"><button data-s="novo" class="ativo" onclick="sub('orc','novo')">Novo</button><button data-s="abertos" onclick="sub('orc','abertos')">Abertos</button></div>
     <div id="orcAbertos" class="card hidden"><h3>Orçamentos abertos</h3><div id="listaAbertos"></div></div>
-    <div class="card" id="orcNovoCard"><h2>🧮 Novo orçamento</h2>
+    <div class="card" id="orcNovoCard"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM10 17H7v-2h3v2zm0-4H7v-2h3v2zm0-4H7V7h3v2zm7 8h-3v-2h3v2zm0-4h-3v-2h3v2zm0-4h-3V7h3v2z"/></svg> Novo orçamento</h2>
       <label>Cliente</label><select id="orcCliente"></select>
       <div class="row"><input id="orcClienteNovo" placeholder="Ou cliente rápido: nome" oninput="sugerirCliente()"><input id="orcClienteTel" placeholder="Telefone"></div><div id="sugCliente"></div>
       <label>Adicionar item da tabela</label><select id="orcItemSel"></select>
@@ -105,15 +121,15 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
         <input id="cemManual" type="number" step="0.01" placeholder="Valor manual R$" class="hidden"></div>
       <div class="row"><div><label>Quantidade</label><input id="orcQtd" type="number" step="0.1" value="1"></div>
       <div><label>Complexidade</label><select id="orcFator"><option value="1">Simples ×1</option><option value="1.5">Média ×1,5</option><option value="2">Difícil ×2</option></select></div></div>
-      <button class="btn sec" onclick="addItemOrc()">➕ Adicionar item</button>
+      <button class="btn sec" onclick="addItemOrc()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> Adicionar item</button>
       <div id="orcItens"></div>
       <div class="row"><div><label>Cobrança extra R$</label><input id="orcExtra" type="number" step="0.01" value="0" oninput="renderOrc()"></div>
       <div><label>Desconto</label><div class="row"><input id="orcDesc" type="number" step="0.01" value="0" oninput="renderOrc()"><select id="orcDescTipo" onchange="renderOrc()"><option value="valor">R$</option><option value="pct">%</option></select></div></div></div>
       <label>Status</label><select id="orcStatus"><option>Orçamento</option><option>Aprovado</option><option>Agendado</option><option>Executado</option><option>Recebido</option><option>Cancelado</option></select>
       <label>Observações</label><textarea id="orcObs" rows="2"></textarea>
       <div id="orcResumo"></div>
-      <button class="btn" onclick="salvarOrc()">💾 Salvar orçamento</button>
-      <button class="btn sec" onclick="copiarOrc()">📋 Copiar texto pro WhatsApp</button>
+      <button class="btn" onclick="salvarOrc()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg> Salvar orçamento</button>
+      <button class="btn sec" onclick="copiarOrc()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg> Copiar texto pro WhatsApp</button>
     </div>
     <div class="card" id="orcNovoServCard"><h3>Novo tipo de serviço</h3>
       <label>Nome</label><input id="novoServNome"><div class="row"><div><label>Preço R$</label><input id="novoServPreco" type="number" step="0.01"></div>
@@ -123,7 +139,7 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
 
   <section id="estoque" class="hidden">
     <div class="subnav" id="subEst"><button data-s="itens" class="ativo" onclick="sub('est','itens')">Em Estoque</button><button data-s="falta" onclick="sub('est','falta')">Em Falta</button><button data-s="cadastrar" onclick="sub('est','cadastrar')">Cadastrar</button></div>
-    <div class="card" id="estListaCard"><h2>📦 Almoxarifado</h2>
+    <div class="card" id="estListaCard"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/></svg> Almoxarifado</h2>
       <label>Buscar material</label><input id="buscaMat" oninput="renderEstoque()" placeholder="Nome ou código">
       <label>Margem sugerida sobre o custo %</label><input id="margem" type="number" value="40" onchange="localStorage.setItem('nexus_margem',this.value);renderEstoque()">
       <div id="listaMat"></div></div>
@@ -134,12 +150,12 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
       <div class="row"><div><label>Custo unitário R$</label><input id="matCusto" type="number" step="0.01" oninput="sugerirVenda()"></div>
       <div><label>Preço de venda R$</label><input id="matVenda" type="number" step="0.01" oninput="sugerirVenda()"></div></div>
       <p id="matAlerta"></p>
-      <button class="btn" onclick="salvarMaterial()">💾 Salvar material</button></div>
+      <button class="btn" onclick="salvarMaterial()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg> Salvar material</button></div>
   </section>
 
   <section id="clientes" class="hidden">
     <div class="subnav" id="subCli"><button data-s="cadastrar" onclick="sub('cli','cadastrar')">Cadastrar</button><button data-s="verificados" onclick="sub('cli','verificados')">Verificados</button><button data-s="pendentes" class="ativo" onclick="sub('cli','pendentes')">Pendentes</button></div>
-    <div class="card" id="cliListaCard"><h2>👥 Clientes</h2>
+    <div class="card" id="cliListaCard"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> Clientes</h2>
       <label>Buscar</label><input id="buscaCli" oninput="renderClientes()" placeholder="Nome ou telefone">
       <div id="listaCli"></div></div>
     <div class="card hidden" id="cliFormCard"><h3 id="cliFormTitulo">Cadastrar cliente</h3>
@@ -148,16 +164,16 @@ nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 v
       <label>Endereço</label><input id="cliEnd">
       <label>Origem</label><select id="cliOrigem"><option>Indicação</option><option>Cliente antigo</option><option>WhatsApp Nexus</option><option>Instagram</option><option>Cartão</option><option>Pedidos Cemig</option><option>Outro</option></select>
       <label>Observações</label><textarea id="cliObs" rows="2"></textarea>
-      <button class="btn" onclick="salvarCliente()">💾 Salvar cliente</button>
+      <button class="btn" onclick="salvarCliente()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg> Salvar cliente</button>
       <button class="btn sec" onclick="limparCliente()">Limpar / novo</button></div>
     <div class="card hidden" id="fichaCli"></div>
   </section>
 </main>
 <nav id="nav" class="hidden">
-  <button data-t="home" onclick="ir('home')"><span class="nic">🏠</span>Início</button>
-  <button data-t="orcamento" onclick="ir('orcamento')"><span class="nic">🧮</span>Orçamento</button>
-  <button data-t="estoque" onclick="ir('estoque')"><span class="nic">📦</span>Estoque</button>
-  <button data-t="clientes" onclick="ir('clientes')"><span class="nic">👥</span>Clientes</button>
+  <button data-t="home" onclick="ir('home')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>Início</button>
+  <button data-t="orcamento" onclick="ir('orcamento')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM10 17H7v-2h3v2zm0-4H7v-2h3v2zm0-4H7V7h3v2zm7 8h-3v-2h3v2zm0-4h-3v-2h3v2zm0-4h-3V7h3v2z"/></svg></span>Orçamento</button>
+  <button data-t="estoque" onclick="ir('estoque')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/></svg></span>Estoque</button>
+  <button data-t="clientes" onclick="ir('clientes')"><span class="nic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>Clientes</button>
 </nav>
 <script>
 var state={clients:[],prices:[],materials:[],quotes:[]};
@@ -166,6 +182,8 @@ function $(id){return document.getElementById(id)}
 function brl(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function uid(p){return p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var ICONES={"bolt": "M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C15.96 15.55 12.83 19 11 21z", "calc": "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM10 17H7v-2h3v2zm0-4H7v-2h3v2zm0-4H7V7h3v2zm7 8h-3v-2h3v2zm0-4h-3v-2h3v2zm0-4h-3V7h3v2z", "box": "M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z", "group": "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z", "home": "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z", "sync": "M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z", "download": "M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z", "add": "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z", "remove": "M19 13H5v-2h14v2z", "save": "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z", "copy": "M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z", "delete": "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z", "edit": "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z", "doc": "M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z", "check": "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z", "build": "M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z", "warn": "M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+ICONES[n]+'"/></svg>'}
 function fila(){try{return JSON.parse(localStorage.getItem('nexus_fila')||'[]')}catch(e){return[]}}
 function setFila(f){localStorage.setItem('nexus_fila',JSON.stringify(f));infoSync()}
 function infoSync(msg){
@@ -253,7 +271,7 @@ function sub(menu,qual){
 }
 function renderAbertos(){
   var abertos=state.quotes.filter(function(q){return ['Recebido','Cancelado'].indexOf(q.status)===-1});
-  $('listaAbertos').innerHTML=abertos.length?abertos.slice().reverse().map(function(q){return quoteLinha(q,false)}).join(''):'<p class="vazio">Nenhum orçamento aberto. 🎉</p>';
+  $('listaAbertos').innerHTML=abertos.length?abertos.slice().reverse().map(function(q){return quoteLinha(q,false)}).join(''):'<p class="vazio">Nenhum orçamento aberto. '+ic('check')+'</p>';
 }
 function normNome(n){return String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function similaridade(a,b){
@@ -273,11 +291,11 @@ function sugerirCliente(){
   var nome=$('orcClienteNovo').value.trim();
   if(nome.length<3){$('sugCliente').innerHTML='';return}
   var achado=acharSimilar(nome);
-  $('sugCliente').innerHTML=achado?'<div class="sugestao">⚠️ Já existe <b>'+esc(achado.cliente.name)+'</b>'+(achado.cliente.phone?' ('+esc(achado.cliente.phone)+')':'')+' no sistema. É ele?<button class="btn sec" onclick="usarExistente(\''+esc(achado.cliente.id)+'\')">Usar o cliente existente</button></div>':'';
+  $('sugCliente').innerHTML=achado?'<div class="sugestao">'+ic('warn')+' Já existe <b>'+esc(achado.cliente.name)+'</b>'+(achado.cliente.phone?' ('+esc(achado.cliente.phone)+')':'')+' no sistema. É ele?<button class="btn sec" onclick="usarExistente(\''+esc(achado.cliente.id)+'\')">Usar o cliente existente</button></div>':'';
 }
 function usarExistente(id){$('orcCliente').value=id;$('orcClienteNovo').value='';$('orcClienteTel').value='';$('sugCliente').innerHTML=''}
 function faltasCliente(c){
-  var f=[];if(!String(c.cpf||'').trim())f.push('CPF/CNPJ');if(!String(c.phone||'').trim())f.push('telefone');if(!String(c.address||'').trim())f.push('endereço');return f;
+  var f=[];if(!String(c.name||'').trim())f.push('nome');if(!String(c.cpf||'').trim())f.push('CPF/CNPJ');return f;
 }
 function clienteVerificado(c){return faltasCliente(c).length===0}
 function renderTudo(){renderHome();renderSelects();renderOrc();renderEstoque();renderClientes();renderAbertos()}
@@ -285,8 +303,8 @@ function renderHome(){
   var pend=state.quotes.filter(function(q){return /lançar CEM/.test(q.pedidosRef||'')&&q.status!=='Cancelado'});
   $('filaPedidos').innerHTML=pend.length?pend.map(function(q){
     return '<div class="item"><b>'+esc(q.code||'Orçamento')+' — '+esc(q.client)+'</b><br><span class="muted">'+esc(q.pedidosRef)+'</span>'+
-    '<button class="btn sec" onclick="marcarLancado(\''+esc(q.id)+'\')">✅ Já lancei na Pedidos</button></div>'}).join('')
-    :'<p class="vazio">Nada pendente. 🎉</p>';
+    '<button class="btn sec" onclick="marcarLancado(\''+esc(q.id)+'\')">'+ic('check')+' Já lancei na Pedidos</button></div>'}).join('')
+    :'<p class="vazio">Nada pendente. '+ic('check')+'</p>';
   var rec=state.quotes.slice(-8).reverse();
   $('recentes').innerHTML=rec.length?rec.map(function(q){return quoteLinha(q,false)}).join('')
     :'<p class="vazio">Nenhum orçamento ainda.<br>Toque em Orçamento pra montar o primeiro.</p>';
@@ -320,7 +338,7 @@ function quoteLinha(q,detalhe){
   return '<div class="item"><b>'+esc(q.code||'')+'</b> '+esc(detalhe?q.service:q.client)+
     (detalhe?'':'<br><span class="muted">'+esc(q.service||'')+'</span>')+
     '<div class="linha"><span>'+statusSelect(q)+'</span><b>'+brl(q.total)+'</b></div>'+
-    '<button class="btn excluir" onclick="excluirItem(\'orcamento\',\''+esc(q.id)+'\',\''+esc((q.code?q.code+' — ':'')+q.client).replace(/'/g,"\\'")+'\')">🗑️ Excluir orçamento</button></div>';
+    '<button class="btn excluir" onclick="excluirItem(\'orcamento\',\''+esc(q.id)+'\',\''+esc((q.code?q.code+' — ':'')+q.client).replace(/'/g,"\\'")+'\')">'+ic('delete')+' Excluir orçamento</button></div>';
 }
 function renderSelects(){
   var atual=$('orcCliente').value;
@@ -330,7 +348,7 @@ function renderSelects(){
   var campo=state.prices.filter(function(p){return p.category!=='Pedido Cemig'});
   var cem=state.prices.filter(function(p){return p.category==='Pedido Cemig'});
   function opts(list){return list.map(function(p){return '<option value="'+esc(p.code)+'">'+esc(p.code)+' '+esc(p.name)+' — '+brl(p.price)+'</option>'}).join('')}
-  $('orcItemSel').innerHTML='<optgroup label="🔧 Serviços de campo">'+opts(campo)+'</optgroup><optgroup label="⚡ Pedido Cemig">'+opts(cem)+'</optgroup>';
+  $('orcItemSel').innerHTML='<optgroup label="Serviços de campo">'+opts(campo)+'</optgroup><optgroup label="Pedido Cemig">'+opts(cem)+'</optgroup>';
   mudouItem();
 }
 function mudouItem(){
@@ -394,7 +412,7 @@ function clienteDoOrc(){
   return c;
 }
 function textoOrc(c,t){
-  var linhas=['⚡ *Nexus — Orçamento*','Cliente: '+c.name,''];
+  var linhas=['*Nexus — Orçamento*','Cliente: '+c.name,''];
   orcItens.forEach(function(i){linhas.push('• '+i.name+' — '+i.qty+' × '+brl(i.price)+(i.factor>1?' (complexidade ×'+String(i.factor).replace('.',',')+')':'')+' = '+brl(i.price*i.qty*i.factor))});
   if(t.extra)linhas.push('• Extra: '+brl(t.extra));
   if(t.desc)linhas.push('• Desconto: - '+brl(t.desc));
@@ -439,9 +457,9 @@ function sugerirVenda(){
   var sugerida=custo*(1+margemAtual()/100);
   if(custo&&!Number($('matVenda').value))$('matVenda').value=sugerida.toFixed(2);
   var venda=Number($('matVenda').value)||0;
-  $('matAlerta').innerHTML=!custo?'':(venda<custo?'<span class="alerta">⚠️ Prejuízo! Venda abaixo do custo. Sugerido: '+brl(sugerida)+'</span>'
+  $('matAlerta').innerHTML=!custo?'':(venda<custo?'<span class="alerta">'+ic('warn')+' Prejuízo! Venda abaixo do custo. Sugerido: '+brl(sugerida)+'</span>'
     :venda<sugerida?'<span class="muted">Abaixo da margem de '+margemAtual()+'%. Sugerido: '+brl(sugerida)+'</span>'
-    :'<span class="ok">✅ Margem ok. Sugerido: '+brl(sugerida)+'</span>');
+    :'<span class="ok">'+ic('check')+' Margem ok. Sugerido: '+brl(sugerida)+'</span>');
 }
 function renderEstoque(){
   $('margem').value=margemAtual();
@@ -454,11 +472,11 @@ function renderEstoque(){
     var cod=(String(m.notes).match(/MAT-\d+/)||[''])[0];
     return '<div class="item"><b>'+esc(cod)+' '+esc(m.name)+'</b> <span class="tag">'+esc(m.where)+'</span><br>'+
     'Qtd: <b>'+m.qty+'</b> • Custo '+brl(m.cost)+' • Venda '+brl(m.sale)+
-    (m.sale<m.cost?' <span class="alerta">⚠️ prejuízo</span>':'')+
-    '<div class="row"><button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',1)">➕ Entrada</button>'+
-    '<button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',-1)">➖ Saída</button></div>'+
-    '<button class="btn excluir" onclick="excluirItem(\'material\',\''+esc(m.id)+'\',\''+esc(m.name).replace(/'/g,"\\'")+'\')">🗑️ Excluir material</button></div>'}).join('')
-   :(subAtual.est==='falta'?'<p class="vazio">Nada em falta. 🎉</p>':'<p class="vazio">Nenhum material em estoque.<br>Use a aba Cadastrar.</p>'));
+    (m.sale<m.cost?' <span class="alerta">'+ic('warn')+' prejuízo</span>':'')+
+    '<div class="row"><button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',1)">'+ic('add')+' Entrada</button>'+
+    '<button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',-1)">'+ic('remove')+' Saída</button></div>'+
+    '<button class="btn excluir" onclick="excluirItem(\'material\',\''+esc(m.id)+'\',\''+esc(m.name).replace(/'/g,"\\'")+'\')">'+ic('delete')+' Excluir material</button></div>'}).join('')
+   :(subAtual.est==='falta'?'<p class="vazio">Nada em falta. '+ic('check')+'</p>':'<p class="vazio">Nenhum material em estoque.<br>Use a aba Cadastrar.</p>'));
 }
 function ajustarEstoque(id,delta){
   var m=state.materials.find(function(x){return String(x.id)===String(id)});
@@ -480,10 +498,14 @@ function renderClientes(){
   var busca=($('buscaCli').value||'').toLowerCase();
   var list=state.clients.filter(function(c){return (subAtual.cli==='verificados'?clienteVerificado(c):!clienteVerificado(c))&&(!busca||(c.name+' '+c.phone+' '+(c.cpf||'')).toLowerCase().indexOf(busca)>-1)});
   $('listaCli').innerHTML='<p class="muted">'+state.clients.length+' cadastrados • '+state.clients.filter(clienteVerificado).length+' verificados • '+state.clients.filter(function(c){return !clienteVerificado(c)}).length+' pendentes</p>'+list.slice(0,100).map(function(c){
-    return '<div class="item"><b>'+esc(c.name)+'</b>'+(clienteVerificado(c)?' <span class="tag">✓ verificado</span>':'<br><span class="falta">Falta: '+faltasCliente(c).join(', ')+'</span>')+(c.phone?'<br><span class="muted">'+esc(c.phone)+'</span>':'')+
-    '<div class="row"><button class="btn sec" onclick="verCliente(\''+esc(c.id)+'\')">Ver ficha</button>'+
-    '<button class="btn sec" onclick="editarCliente(\''+esc(c.id)+'\')">Editar</button></div>'+
-    '<button class="btn excluir" onclick="excluirItem(\'cliente\',\''+esc(c.id)+'\',\''+esc(c.name).replace(/'/g,"\\'")+'\')">🗑️ Excluir cliente</button></div>'}).join('');
+    var nomeEsc=esc(c.name).replace(/'/g,"\\'");
+    return '<div class="cliRow"><div class="cliInfo"><div class="cliNome">'+esc(c.name||'(sem nome)')+'</div>'+
+    (clienteVerificado(c)?'<div class="cliSub muted">Verificado</div>':'<div class="cliSub falta">Falta: '+faltasCliente(c).join(', ')+'</div>')+'</div>'+
+    '<div class="cliAcoes">'+
+    '<button class="iconBtn" title="Ver ficha" aria-label="Ver ficha de '+esc(c.name)+'" onclick="verCliente(\''+esc(c.id)+'\')">'+ic('doc')+'</button>'+
+    '<button class="iconBtn" title="Editar" aria-label="Editar '+esc(c.name)+'" onclick="editarCliente(\''+esc(c.id)+'\')">'+ic('edit')+'</button>'+
+    '<button class="iconBtn perigo" title="Excluir" aria-label="Excluir '+esc(c.name)+'" onclick="excluirItem(\'cliente\',\''+esc(c.id)+'\',\''+nomeEsc+'\')">'+ic('delete')+'</button>'+
+    '</div></div>'}).join('');
 }
 function verCliente(id){
   var c=state.clients.find(function(x){return String(x.id)===String(id)}); if(!c)return;
@@ -491,7 +513,7 @@ function verCliente(id){
   $('fichaCli').classList.remove('hidden');
   $('fichaCli').innerHTML='<h3>'+esc(c.name)+'</h3><p class="muted">'+esc(c.phone||'sem telefone')+'<br>'+esc(c.address||'')+'<br>Origem: '+esc(c.origin||'')+'</p>'+
     '<h4>Orçamentos</h4>'+(qs.length?qs.map(function(q){return quoteLinha(q,true)}).join(''):'<p class="vazio">Nenhum orçamento pra este cliente ainda.</p>')+
-    '<button class="btn" onclick="orcParaCliente(\''+esc(c.id)+'\')">🧮 Novo orçamento pra ele</button>';
+    '<button class="btn" onclick="orcParaCliente(\''+esc(c.id)+'\')">'+ic('calc')+' Novo orçamento pra ele</button>';
   $('fichaCli').scrollIntoView({behavior:'smooth'});
 }
 function orcParaCliente(id){ir('orcamento');$('orcCliente').value=id}

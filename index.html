@@ -13,43 +13,78 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>App da Nexus</title>
 <style>
-:root{--azul:#0b2a5b;--laranja:#f97316;--verde:#16a34a;--fundo:#f4f6fb;--cartao:#fff;--texto:#17233b;--muted:#667085;--borda:#d9e0ee}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
-header{background:var(--azul);color:#fff;padding:16px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:14px}
-main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
-.card{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(11,42,91,.06)}
-.bigbtn{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;padding:22px 18px;margin:12px 0;color:#fff;font-size:22px;font-weight:800;text-align:left;cursor:pointer}
-.bigbtn small{display:block;font-size:14px;font-weight:500;opacity:.92;margin-top:3px}
-.b-orc{background:var(--laranja)}.b-est{background:#2563eb}.b-cli{background:var(--verde)}
-button{font:inherit;cursor:pointer}.btn{background:var(--azul);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-weight:700;width:100%;margin:8px 0}
-.btn.sec{background:#e8eef9;color:var(--azul)}.btn.perigo{background:#dc2626;color:#fff}.btn.excluir{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}.statusSel{width:auto;padding:8px;border-radius:999px;font-weight:700;background:#e8eef9;color:var(--azul)}.btn:disabled{opacity:.55}
-label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;padding:13px;border:1px solid var(--borda);border-radius:12px;font:inherit;background:#fff}
-.row{display:flex;gap:10px}.row>*{flex:1}.muted{color:var(--muted);font-size:14px}.total{font-size:30px;font-weight:900;color:var(--azul)}
-.item{border:1px solid var(--borda);border-radius:14px;padding:12px;margin:10px 0;background:#fbfcff}
-.tag{display:inline-block;background:#e8eef9;color:var(--azul);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px}
-.alerta{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:12px;font-weight:700}
-.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:12px;font-weight:700}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--borda);display:flex;z-index:5}
-nav button{flex:1;border:0;background:#fff;padding:12px 4px;font-weight:800;color:var(--muted)}nav button.ativo{color:var(--azul)}
-.hidden{display:none!important}.linha{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--borda)}
+:root{--azul:#0b2a5b;--azul2:#123a75;--laranja:#f97316;--laranja2:#ea580c;--verde:#15803d;--fundo:#eef2f8;--cartao:#fff;--texto:#101d33;--muted:#4b5a72;--borda:#c9d4e6;--raio:20px;--sombra:0 6px 24px rgba(11,42,91,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#dbe6f7 0,var(--fundo) 220px);color:var(--texto);font-size:17px;line-height:1.45}
+header{background:linear-gradient(135deg,var(--azul) 0,var(--azul2) 70%,#1d4e9e 100%);color:#fff;padding:18px 16px 20px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px rgba(11,42,91,.35);border-bottom:4px solid var(--laranja)}
+header .marca{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
+header .raio{font-size:34px;background:var(--laranja);width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:16px;box-shadow:0 4px 14px rgba(249,115,22,.55);flex:none}
+header h1{margin:0;font-size:25px;letter-spacing:.2px}
+header p{margin:6px 0 0;font-size:15px;font-weight:700;background:rgba(255,255,255,.16);display:inline-block;padding:5px 12px 5px 10px;border-radius:999px}
+header p::before{content:"● ";color:#4ade80}
+header p.off::before{color:#fbbf24}
+main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+.card{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:20px 18px;margin:16px 0;box-shadow:var(--sombra)}
+.card h2{margin:0 0 6px;font-size:24px;color:var(--azul)}
+.card h3{margin:0 0 10px;font-size:20px;color:var(--azul)}
+.bigbtn{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;border:0;border-radius:24px;padding:20px;margin:14px 0;color:#fff;font-size:25px;font-weight:900;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(11,42,91,.22)}
+.bigbtn:active{transform:scale(.985)}
+.bigbtn .icone{font-size:38px;background:rgba(255,255,255,.22);width:68px;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.bigbtn small{display:block;font-size:16px;font-weight:600;opacity:.95;margin-top:4px}
+.bigbtn .seta{margin-left:auto;font-size:30px;opacity:.85}
+.b-orc{background:linear-gradient(135deg,var(--laranja),var(--laranja2))}
+.b-est{background:linear-gradient(135deg,#2563eb,#1e40af)}
+.b-cli{background:linear-gradient(135deg,#16a34a,#166534)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+.btn{background:linear-gradient(135deg,var(--azul2),var(--azul));color:#fff;border:0;border-radius:16px;padding:16px;min-height:56px;font-size:18px;font-weight:800;width:100%;margin:10px 0;box-shadow:0 4px 14px rgba(11,42,91,.25)}
+.btn:active{transform:scale(.99)}
+.btn.sec{background:#e3ebfa;color:var(--azul);box-shadow:none;border:2px solid #b9cbe9}
+.btn.perigo{background:#dc2626;color:#fff}
+.btn.excluir{background:#fff5f5;color:#b91c1c;border:2px solid #f3b8b8;box-shadow:none;min-height:52px;font-size:16px}
+.btn:disabled{opacity:.5}
+.statusSel{width:auto;min-height:52px;padding:10px 14px;border:2px solid #b9cbe9;border-radius:999px;font-weight:800;font-size:16px;background:#e3ebfa;color:var(--azul)}
+label{display:block;font-weight:800;margin:16px 0 6px;color:var(--azul);font-size:16px}
+input,select,textarea{width:100%;min-height:56px;padding:14px;border:2px solid var(--borda);border-radius:14px;font:inherit;font-size:17px;background:#fff;color:var(--texto)}
+textarea{min-height:64px}
+.row{display:flex;gap:12px}.row>*{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:15px}
+.vazio{text-align:center;color:var(--muted);font-size:16px;padding:22px 10px;background:#f4f7fd;border:2px dashed var(--borda);border-radius:16px;margin:8px 0}
+.total{font-size:36px;font-weight:900;color:var(--azul);background:#fff7ed;border:2px solid #fed7aa;border-radius:16px;padding:14px 16px;margin:14px 0 4px}
+.item{border:2px solid var(--borda);border-radius:18px;padding:16px;margin:12px 0;background:#fbfcff;font-size:17px}
+.item b{color:var(--azul)}
+.tag{display:inline-block;background:#e3ebfa;color:var(--azul);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800;margin:3px}
+.alerta{display:block;background:#fef2f2;border:2px solid #f3b8b8;color:#991b1b;border-radius:14px;padding:14px;font-weight:800}
+.ok{display:block;background:#f0fdf4;border:2px solid #86efac;color:#166534;border-radius:14px;padding:14px;font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--borda);display:flex;z-index:10;box-shadow:0 -6px 20px rgba(11,42,91,.14);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:#fff;min-height:72px;padding:8px 2px;font-weight:800;font-size:15px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button .nic{font-size:26px;line-height:1}
+nav button.ativo{color:var(--azul);background:#eaf0fc;box-shadow:inset 0 4px 0 var(--laranja)}
+.hidden{display:none!important}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--borda);font-size:17px}
+#login{text-align:center;padding:34px 22px;margin-top:36px}
+#login .raioG{font-size:52px;background:linear-gradient(135deg,var(--laranja),var(--laranja2));width:92px;height:92px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;border-radius:28px;box-shadow:0 10px 26px rgba(249,115,22,.45)}
+#login h2{font-size:28px}
+#login label{text-align:left}
+#codeInput{text-align:center;font-size:22px;font-weight:800;letter-spacing:1px;min-height:64px}
+@media(max-width:420px){.row{flex-direction:column}.row>*{width:100%}.bigbtn{font-size:23px}header h1{font-size:22px}}
 </style>
 </head>
 <body>
-<header><h1>⚡ App da Nexus</h1><p id="syncInfo">Carregando…</p></header>
+<header><div class="marca"><div class="raio">⚡</div><div><h1>App da Nexus</h1><p id="syncInfo">Carregando…</p></div></div></header>
 <main>
   <section id="login" class="card hidden">
-    <h2>Código de acesso</h2>
+    <div class="raioG">⚡</div><h2>Código de acesso</h2>
     <p class="muted">Digite o código da Nexus. Ele fica salvo neste celular.</p>
-    <label>Código</label><input id="codeInput" autocomplete="off" placeholder="NEXUS-XXXXXX">
+    <label>Código</label><input id="codeInput" autocomplete="off" placeholder="Digite o código">
     <button class="btn" onclick="entrar()">Entrar</button>
     <p id="loginErro" class="alerta hidden"></p>
   </section>
 
   <section id="home" class="hidden">
-    <button class="bigbtn b-orc" onclick="ir('orcamento')">🧮<span>Orçamento<small>Montar na obra e mandar pro cliente</small></span></button>
-    <button class="bigbtn b-est" onclick="ir('estoque')">📦<span>Almoxarifado<small>Material, quantidade e preço de venda</small></span></button>
-    <button class="bigbtn b-cli" onclick="ir('clientes')">👥<span>Clientes<small>Buscar, cadastrar e ver orçamentos</small></span></button>
+    <button class="bigbtn b-orc" onclick="ir('orcamento')"><span class="icone">🧮</span><span>Orçamento<small>Montar na obra e mandar pro cliente</small></span><span class="seta">›</span></button>
+    <button class="bigbtn b-est" onclick="ir('estoque')"><span class="icone">📦</span><span>Almoxarifado<small>Material, quantidade e preço de venda</small></span><span class="seta">›</span></button>
+    <button class="bigbtn b-cli" onclick="ir('clientes')"><span class="icone">👥</span><span>Clientes<small>Buscar, cadastrar e ver orçamentos</small></span><span class="seta">›</span></button>
     <div class="card"><h3>Fila da Pedidos</h3><div id="filaPedidos"></div></div>
     <div class="card"><h3>Orçamentos recentes</h3><div id="recentes"></div></div>
     <button class="btn sec" onclick="sincronizar(true)">🔄 Sincronizar agora</button>
@@ -114,10 +149,10 @@ nav button{flex:1;border:0;background:#fff;padding:12px 4px;font-weight:800;colo
   </section>
 </main>
 <nav id="nav" class="hidden">
-  <button data-t="home" onclick="ir('home')">🏠 Início</button>
-  <button data-t="orcamento" onclick="ir('orcamento')">🧮 Orçamento</button>
-  <button data-t="estoque" onclick="ir('estoque')">📦 Estoque</button>
-  <button data-t="clientes" onclick="ir('clientes')">👥 Clientes</button>
+  <button data-t="home" onclick="ir('home')"><span class="nic">🏠</span>Início</button>
+  <button data-t="orcamento" onclick="ir('orcamento')"><span class="nic">🧮</span>Orçamento</button>
+  <button data-t="estoque" onclick="ir('estoque')"><span class="nic">📦</span>Estoque</button>
+  <button data-t="clientes" onclick="ir('clientes')"><span class="nic">👥</span>Clientes</button>
 </nav>
 <script>
 var state={clients:[],prices:[],materials:[],quotes:[]};
@@ -130,6 +165,7 @@ function fila(){try{return JSON.parse(localStorage.getItem('nexus_fila')||'[]')}
 function setFila(f){localStorage.setItem('nexus_fila',JSON.stringify(f));infoSync()}
 function infoSync(msg){
   var f=fila().length;
+  $('syncInfo').classList.toggle('off',!navigator.onLine||fila().length>0);
   $('syncInfo').textContent=msg||((navigator.onLine?'Online':'Sem internet')+(f?' • '+f+' operação(ões) aguardando envio':' • tudo sincronizado ✓'));
 }
 function cacheState(){localStorage.setItem('nexus_state',JSON.stringify(state))}
@@ -205,10 +241,10 @@ function renderHome(){
   $('filaPedidos').innerHTML=pend.length?pend.map(function(q){
     return '<div class="item"><b>'+esc(q.code||'Orçamento')+' — '+esc(q.client)+'</b><br><span class="muted">'+esc(q.pedidosRef)+'</span>'+
     '<button class="btn sec" onclick="marcarLancado(\''+esc(q.id)+'\')">✅ Já lancei na Pedidos</button></div>'}).join('')
-    :'<p class="muted">Nada pendente. 🎉</p>';
+    :'<p class="vazio">Nada pendente. 🎉</p>';
   var rec=state.quotes.slice(-8).reverse();
   $('recentes').innerHTML=rec.length?rec.map(function(q){return quoteLinha(q,false)}).join('')
-    :'<p class="muted">Nenhum orçamento ainda.</p>';
+    :'<p class="vazio">Nenhum orçamento ainda.<br>Toque em Orçamento pra montar o primeiro.</p>';
 }
 function marcarLancado(id){
   var q=state.quotes.find(function(x){return x.id===id});
@@ -287,7 +323,7 @@ function renderOrc(){
   $('orcItens').innerHTML=orcItens.map(function(i,idx){
     return '<div class="item"><b>'+esc(i.code)+' '+esc(i.name)+'</b><br><span class="muted">'+i.qty+' × '+brl(i.price)+
     (i.factor>1?' × complexidade '+String(i.factor).replace('.',','):'')+'</span> = <b>'+brl(i.price*i.qty*i.factor)+'</b>'+
-    '<button class="btn sec" onclick="orcItens.splice('+idx+',1);renderOrc()">Remover</button></div>'}).join('')||'<p class="muted">Nenhum item ainda.</p>';
+    '<button class="btn sec" onclick="orcItens.splice('+idx+',1);renderOrc()">Remover</button></div>'}).join('')||'<p class="vazio">Nenhum item ainda.<br>Escolha um item da tabela e toque em Adicionar.</p>';
   var t=totaisOrc();
   $('orcResumo').innerHTML='<div class="linha"><span>Serviços de campo</span><b>'+brl(t.campo)+'</b></div>'+
     '<div class="linha"><span>Pedido Cemig</span><b>'+brl(t.cem)+'</b></div>'+
@@ -371,7 +407,7 @@ function renderEstoque(){
     '<div class="row"><button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',1)">➕ Entrada</button>'+
     '<button class="btn sec" onclick="ajustarEstoque(\''+esc(m.id)+'\',-1)">➖ Saída</button></div>'+
     '<button class="btn excluir" onclick="excluirItem(\'material\',\''+esc(m.id)+'\',\''+esc(m.name).replace(/'/g,"\\'")+'\')">🗑️ Excluir material</button></div>'}).join('')
-   :'<p class="muted">Nenhum material ainda.</p>');
+   :'<p class="vazio">Nenhum material ainda.<br>Cadastre o primeiro aqui embaixo.</p>');
 }
 function ajustarEstoque(id,delta){
   var m=state.materials.find(function(x){return String(x.id)===String(id)});
@@ -403,7 +439,7 @@ function verCliente(id){
   var qs=state.quotes.filter(function(q){return q.client===c.name});
   $('fichaCli').classList.remove('hidden');
   $('fichaCli').innerHTML='<h3>'+esc(c.name)+'</h3><p class="muted">'+esc(c.phone||'sem telefone')+'<br>'+esc(c.address||'')+'<br>Origem: '+esc(c.origin||'')+'</p>'+
-    '<h4>Orçamentos</h4>'+(qs.length?qs.map(function(q){return quoteLinha(q,true)}).join(''):'<p class="muted">Nenhum orçamento.</p>')+
+    '<h4>Orçamentos</h4>'+(qs.length?qs.map(function(q){return quoteLinha(q,true)}).join(''):'<p class="vazio">Nenhum orçamento pra este cliente ainda.</p>')+
     '<button class="btn" onclick="orcParaCliente(\''+esc(c.id)+'\')">🧮 Novo orçamento pra ele</button>';
   $('fichaCli').scrollIntoView({behavior:'smooth'});
 }
